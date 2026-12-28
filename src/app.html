@@ -2,20 +2,26 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
 /*STYLE*/
 </style>
 
 <div class="haze" aria-hidden="true"></div>
 <header class="top">
-  <svg class="motif" aria-hidden="true" viewBox="0 0 470 150" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor">
-    <g stroke-width="1"><path d="M170 8V142M235 8V142M300 8V142M365 8V142M430 8V142M145 35H455M145 75H455M145 115H455" stroke-opacity=".45"/><path d="M170 8H235V35H300V75H365V115H430V142M170 142H235V115H300V75H365V35H430V8" stroke-opacity=".85"/><rect x="181" y="46" width="42" height="22"/><rect x="246" y="86" width="42" height="22"/><rect x="311" y="46" width="42" height="22"/><rect x="376" y="86" width="42" height="22"/></g><g fill="currentColor"><circle cx="170" cy="8" r="3"/><circle cx="430" cy="142" r="3"/></g>
-  </svg>
-  <div class="in"><a class="brand" href="#"><div class="sub">INSTITUTE DIRECTORY / DIGITAL ARCHIVE</div><h1>UNKNOWN INSTITUTE</h1></a><div class="osd" id="osd"><i></i><span id="osdt">ARCHIVE 05 / READY</span></div></div>
+  <div class="in">
+    <a class="brand" href="#" aria-label="На главную UNKNOWN INSTITUTE">
+      <span class="brand-sub">НАУЧНЫЙ АРХИВ / КОРПУС 01</span>
+      <h1>UNKNOWN INSTITUTE</h1>
+    </a>
+    <div class="header-identity">
+      <span class="header-series">СЕРИЯ ЛАБОРАТОРНЫХ ПРАКТИКУМОВ</span>
+      <span class="building-mark" id="osdt">ГЛАВНЫЙ ХОЛЛ / ВХОД</span>
+    </div>
+  </div>
 </header>
 <nav class="nav" aria-label="Разделы"><div class="in">
-  <a class="nl" href="#" data-n="home">План института</a>
+  <a class="nl" href="#" data-n="home">Институт</a>
   <a class="nl" href="#about" data-n="about">О серии</a>
   <span class="sp"></span>
   <div class="tools"><button class="btn sm" id="fzDn" type="button" aria-label="Уменьшить шрифт текста" title="Меньше текст">A−</button><button class="btn sm" id="fzUp" type="button" aria-label="Увеличить шрифт текста" title="Больше текст">A+</button><button class="btn sm" id="thBtn" type="button" aria-label="Переключить тему"></button></div>
@@ -270,31 +276,60 @@ function resultsHtml(){
   });
   return h;
 }
-function imageSlot(cls,label,ratio,dimensions){
+function imageSlot(cls,label,ratio,dimensions,hint){
   var dim=dimensions||'1200 × 900 px';
   return '<figure class="image-slot '+(cls||'')+'" style="--slot-ratio:'+ratio.replace(':',' / ')+'" role="img" aria-label="'+esc(label)+'. Рекомендуемый размер '+esc(dim)+'.">'+
-    '<div class="slot-top"><span class="slot-mark">VISUAL FILE / '+esc(ratio)+'</span><span class="slot-state">NOT INSTALLED</span></div>'+
-    '<div class="slot-center"><span class="slot-label">'+esc(label)+'</span></div>'+
-    '<figcaption class="slot-bottom"><span class="slot-size">Рекомендуемый кадр: '+esc(dim)+'</span><span class="slot-ratio">'+esc(ratio)+'</span></figcaption></figure>';
+    '<div class="slot-top"><span class="slot-mark">ФОТОГРАФИЯ / '+esc(ratio)+'</span><span class="slot-state">КАДР '+esc(dim)+'</span></div>'+
+    '<div class="slot-center"><span class="slot-label">'+esc(label)+'</span>'+(hint?'<span class="slot-hint">'+esc(hint)+'</span>':'')+'</div>'+
+    '<figcaption class="slot-bottom"><span class="slot-size">Рекомендуемый размер: '+esc(dim)+'</span><span class="slot-ratio">'+esc(ratio)+'</span></figcaption></figure>';
 }
 function homeView(){
-  var h='<section class="institute-hero"><div class="hero-copy"><div class="kicker">Building A / Institute directory</div><h2 class="hero-title">Институт<br><em>восприятия</em></h2><p class="hero-note">Пять лабораторий. Пять самостоятельных практикумов. Один архив научного института.</p><div class="hero-meta"><span>ARCHIVE STATUS</span><strong>AVAILABLE</strong><span class="separator">/</span><span>05 LABORATORIES</span></div></div>'+
-    imageSlot('hero-image','Главный холл института / вид на вход и коридор','16:9','1600 × 900 px')+'<div class="hero-caption">BUILDING A / ENTRANCE HALL / IMAGE 001</div></section>';
-  h+='<section class="lab-section"><div class="section-intro"><div class="kicker">Floor directory / 01—05</div><h2 class="section-title">Лаборатории института</h2><p>Выберите лабораторию, чтобы открыть соответствующий том архива.</p></div><div class="lab-grid">'+V.map(function(v){
+  var heroHint='35 мм · камера на высоте 1,6 м · фронтальная вспышка на переднем плане · холодный сумеречный свет в глубине';
+  var h='<section class="institute-hero"><div class="arrival-copy"><div class="kicker">ГЛАВНЫЙ КОРПУС / ВХОД</div><h2 class="hero-title">Пять лабораторий<br><em>одного института</em></h2><p class="hero-note">Архив серии «Видеоокулография в научных и прикладных исследованиях».</p><div class="hero-meta"><span>ВХОДНОЙ ХОЛЛ</span><span class="separator">·</span><span>ПЕРВЫЙ ЭТАЖ</span></div></div>'+
+    '<div class="arrival-photo">'+imageSlot('hero-image','Главный холл: стойка или стол в переднем плане, длинный пустой коридор уходит в пастельно-голубую и лиловую глубину','16:9','1600 × 900 px',heroHint)+'<div class="photo-caption">ГЛАВНЫЙ ХОЛЛ / КОРПУС 01</div></div></section>';
+  h+='<section class="lab-section"><div class="section-intro"><div class="kicker">ПЕРВЫЙ ЭТАЖ / ПЛАН ПОМЕЩЕНИЙ</div><h2 class="section-title">Лаборатории</h2><p>Пять томов — пять отдельных помещений. Порядок соответствует последовательности издания.</p></div><div class="lab-list">'+V.map(function(v){
     var names=['Айтрекинг: лабораторный практикум по когнитивной психологии','Айтрекинг: лабораторный практикум по психологии среды','Айтрекинг: лабораторный практикум по визуальной культуре','Айтрекинг: лабораторный практикум по социальной психологии','Айтрекинг: арт-практикум'];
-    var scenes=['Компьютерная лаборатория / рабочие станции и старые мониторы','Лаборатория среды / пустой коридор и окно','Архив визуальной культуры / пустая галерея или просмотровый зал','Комната групповых исследований / длинный стол и пустые стулья','Арт-лаборатория / проектор, CRT-мониторы и рабочее оборудование'];
-    var rooms=['ROOM 101','ROOM 102','ROOM 103','ROOM 104','ROOM 105'];
-    return '<a class="lab-card" data-v="'+v.id+'" href="#'+v.id+'" aria-label="Открыть '+esc(names[v.idx])+'"><div class="lab-image">'+imageSlot('','Лаборатория 0'+(v.idx+1)+' / '+scenes[v.idx],'4:3','1200 × 900 px')+'</div><div class="lab-info"><div class="lab-index">LABORATORY 0'+(v.idx+1)+' <span>'+rooms[v.idx]+'</span></div><h3>'+esc(names[v.idx])+'</h3><div class="lab-foot"><span>'+esc(scenes[v.idx].split(' / ')[0])+'</span><span class="lab-arrow">↗</span></div></div></a>'}).join('')+'</div></section>';
+    var scenes=[
+      'Рабочие станции и старые ЭЛТ-мониторы; бумажные протоколы на ближнем столе',
+      'Пустой переход между помещениями; окно и длинная перспектива коридора',
+      'Просмотровая комната: экран, световой стол и несколько пустых рам',
+      'Семинарная комната: длинный стол, пустые стулья, следы недавней работы',
+      'Медиамастерская: проектор, ЭЛТ-мониторы и экспериментальные материалы'
+    ];
+    var hints=[
+      'Вспышка выявляет клавиатуру и бумаги; в глубине — холодный свет мониторов.',
+      'Съёмка по оси коридора; в конце окна с лавандово-голубым сумеречным светом.',
+      'Вспышка освещает один объект в переднем плане; проектор оставляет мягкий свет на стене.',
+      'Фронтальная вспышка на ближнем стуле; дальний конец комнаты растворяется в розово-сером сумраке.',
+      'Тёплый свет вспышки на предметах; экраны и проекция дают мятно-голубое свечение.'
+    ];
+    var rooms=['101','102','103','104','105'];
+    return '<a class="lab-entry" data-v="'+v.id+'" href="#'+v.id+'"><div class="lab-serial"><span>ЛАБ.</span><strong>0'+(v.idx+1)+'</strong><small>ROOM '+rooms[v.idx]+'</small></div><div class="lab-content"><div class="lab-room">КОМНАТА '+rooms[v.idx]+' / ТОМ '+v.id+'</div><h3>'+esc(names[v.idx])+'</h3><p>'+esc(scenes[v.idx])+'</p><span class="lab-enter">ВОЙТИ В ЛАБОРАТОРИЮ <b>↗</b></span></div><div class="lab-photo">'+imageSlot('','Фрагмент интерьера: '+scenes[v.idx],'4:3','1200 × 900 px','35 мм · высота 1,6 м · фронтальная вспышка · плёночное зерно. '+hints[v.idx])+'</div></a>'}).join('')+'</div></section>';
   if(S.last&&WID[S.last.split('/')[0]]){var lw=WID[S.last.split('/')[0]];h+='<div class="cont"><span class="muted">Последняя открытая работа:</span><a class="btn" href="#'+esc(S.last)+'">'+lw.id+' · '+esc(lw.title)+'</a></div>'}
-  h+='<section class="search-section"><h2 class="h">Поиск по архиву</h2><div class="panel"><div class="sbox"><input type="search" id="bq" placeholder="Слово или начало слова по всем томам" value="'+esc(S.q)+'" autocomplete="off" aria-label="Поиск по всем томам"><kbd>/</kbd></div><div class="shint">Ищет по полному тексту всех томов. Достаточно начала слова: «моргани» найдёт «моргания» и «морганий».</div></div><div id="results">'+resultsHtml()+'</div></section>';
+  h+='<section class="search-section"><h2 class="h">Поиск по архиву</h2><div class="panel"><div class="sbox"><input type="search" id="bq" placeholder="Поиск по текстам пяти томов" value="'+esc(S.q)+'" autocomplete="off" aria-label="Поиск по всем томам"><kbd>/</kbd></div><div class="shint">Поиск по полному тексту всех томов. Достаточно начала слова: «моргани» найдёт «моргания» и «морганий».</div></div><div id="results">'+resultsHtml()+'</div></section>';
   return h;
 }
 function refreshResults(){var r=$('#results');if(r)r.innerHTML=resultsHtml()}
 
 function volView(v){
   var labTitles=['Айтрекинг: лабораторный практикум по когнитивной психологии','Айтрекинг: лабораторный практикум по психологии среды','Айтрекинг: лабораторный практикум по визуальной культуре','Айтрекинг: лабораторный практикум по социальной психологии','Айтрекинг: арт-практикум'];
-  var scenes=['Компьютерная лаборатория / рабочие станции и старые мониторы','Лаборатория среды / пустой коридор и окно','Архив визуальной культуры / пустая галерея или просмотровый зал','Комната групповых исследований / длинный стол и пустые стулья','Арт-лаборатория / проектор, CRT-мониторы и рабочее оборудование'];
-  var h=crumbs([{t:'Институт',h:'#'},{t:'Лаборатория 0'+(v.idx+1)}])+'<section class="volume-hero">'+imageSlot('volume-image','Лаборатория 0'+(v.idx+1)+' / '+scenes[v.idx],'16:9','1600 × 900 px')+'<div class="volume-heading"><div class="kicker">Laboratory 0'+(v.idx+1)+' / Том '+v.id+'</div><h1 class="ptitle">'+esc(labTitles[v.idx])+'</h1><div class="muted">'+v.chapters+' '+plural(v.chapters,'глава','главы','глав')+' · '+v.works+' '+plural(v.works,'работа','работы','работ')+'</div></div></section>';
+  var scenes=[
+    'Рабочие станции, ЭЛТ-мониторы, протоколы и пустые кресла',
+    'Коридор, переход, окно во внутренний двор',
+    'Просмотровая комната, экран и архив изображений',
+    'Семинарная комната с длинным столом и пустыми стульями',
+    'Медиамастерская с проекторами и старыми мониторами'
+  ];
+  var hints=[
+    'Камера 1,6 м; вспышка на ближнем столе; холодный голубой свет экранов.',
+    'Фронтальная перспектива коридора; светлое окно в сумеречной лиловой глубине.',
+    'Один освещённый вспышкой объект и мягкий свет проектора; приглушённая лаванда.',
+    'Пустые стулья и длинный стол; прямой свет на переднем плане, выцветшая роза в тенях.',
+    'Старые экраны, проектор и предметы на столе; мятно-голубые отблески.'
+  ];
+  var h=crumbs([{t:'Институт',h:'#'},{t:'Лаборатория 0'+(v.idx+1)}])+
+    '<section class="volume-hero"><div class="volume-heading"><div class="kicker">ЛАБОРАТОРИЯ 0'+(v.idx+1)+' / КОМНАТА '+(101+v.idx)+'</div><h1 class="ptitle">'+esc(labTitles[v.idx])+'</h1><div class="muted">'+v.chapters+' '+plural(v.chapters,'глава','главы','глав')+' · '+v.works+' '+plural(v.works,'работа','работы','работ')+'</div></div>'+
+    imageSlot('volume-image','Интерьер лаборатории: '+scenes[v.idx],'16:9','1600 × 900 px','35 мм · камера на высоте 1,6 м · '+hints[v.idx])+'</section>';
   var fronts=v.secs.filter(function(s){return s.kind==='front'}),tail=v.secs.filter(function(s){return s.kind==='back'||s.kind==='appendix'}),chs=v.secs.filter(function(s){return s.kind==='chapter'});
   h+='<h2 class="h">Начало тома</h2><div class="plain">'+fronts.map(function(s){return '<a class="row" href="#'+s.sid+'"><span class="cn">·</span>'+esc(s.title)+'</a>'}).join('')+'</div>';
   h+='<h2 class="h">Главы и работы</h2><div class="cont" style="margin:0 0 6px"><button class="btn sm" data-act="expand">Развернуть все</button><button class="btn sm" data-act="collapse">Свернуть</button></div><div class="tree">';
@@ -351,9 +386,9 @@ function updNav(r){
   document.body.classList.toggle('is-home',r.t==='home');
 }
 function updOsd(r){
-  var v=r.v||null,t='ARCHIVE 05 / READY';
-  if(r.t==='about')t='DIRECTORY / INFO';
-  if(v){t='LAB 0'+(v.idx+1)+' / VOL '+v.id;if(r.t==='work')t+=' / WORK '+r.w.number;else if(r.t==='sec'&&r.s.kind==='chapter')t+=' / CH '+r.s.number}
+  var v=r.v||null,t='ГЛАВНЫЙ ХОЛЛ / КАТАЛОГ';
+  if(r.t==='about')t='СПРАВКА / О СЕРИИ';
+  if(v)t='КОМНАТА '+(101+v.idx)+' / ТОМ '+v.id;
   $('#osdt').textContent=t;
 }
 function applyHl(root){
