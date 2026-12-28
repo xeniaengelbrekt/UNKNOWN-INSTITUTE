@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 /*STYLE*/
 </style>
@@ -304,7 +304,7 @@ function homeView(){
       'Тёплый свет вспышки на предметах; экраны и проекция дают мятно-голубое свечение.'
     ];
     var rooms=['101','102','103','104','105'];
-    return '<a class="lab-entry" data-v="'+v.id+'" href="#'+v.id+'"><div class="lab-serial"><span>ЛАБ.</span><strong>0'+(v.idx+1)+'</strong><small>ROOM '+rooms[v.idx]+'</small></div><div class="lab-content"><div class="lab-room">КОМНАТА '+rooms[v.idx]+' / ТОМ '+v.id+'</div><h3>'+esc(names[v.idx])+'</h3><p>'+esc(scenes[v.idx])+'</p><span class="lab-enter">ВОЙТИ В ЛАБОРАТОРИЮ <b>↗</b></span></div><div class="lab-photo">'+imageSlot('','Фрагмент интерьера: '+scenes[v.idx],'4:3','1200 × 900 px','35 мм · высота 1,6 м · фронтальная вспышка · плёночное зерно. '+hints[v.idx])+'</div></a>'}).join('')+'</div></section>';
+    return '<a class="lab-entry" data-v="'+v.id+'" href="#'+v.id+'"><div class="lab-serial"><span>ЛАБ.</span><strong>0'+(v.idx+1)+'</strong><small>ЛАБ. '+rooms[v.idx]+'</small></div><div class="lab-content"><div class="lab-room">ЛАБОРАТОРИЯ '+rooms[v.idx]+' / ТОМ '+v.id+'</div><h3>'+esc(names[v.idx])+'</h3><p>'+esc(scenes[v.idx])+'</p><span class="lab-enter">ВОЙТИ В ЛАБОРАТОРИЮ <b>↗</b></span></div><div class="lab-photo">'+imageSlot('','Фрагмент интерьера: '+scenes[v.idx],'4:3','1200 × 900 px','35 мм · высота 1,6 м · фронтальная вспышка · плёночное зерно. '+hints[v.idx])+'</div></a>'}).join('')+'</div></section>';
   if(S.last&&WID[S.last.split('/')[0]]){var lw=WID[S.last.split('/')[0]];h+='<div class="cont"><span class="muted">Последняя открытая работа:</span><a class="btn" href="#'+esc(S.last)+'">'+lw.id+' · '+esc(lw.title)+'</a></div>'}
   h+='<section class="search-section"><h2 class="h">Поиск по архиву</h2><div class="panel"><div class="sbox"><input type="search" id="bq" placeholder="Поиск по текстам пяти томов" value="'+esc(S.q)+'" autocomplete="off" aria-label="Поиск по всем томам"><kbd>/</kbd></div><div class="shint">Поиск по полному тексту всех томов. Достаточно начала слова: «моргани» найдёт «моргания» и «морганий».</div></div><div id="results">'+resultsHtml()+'</div></section>';
   return h;
@@ -328,7 +328,7 @@ function volView(v){
     'Старые экраны, проектор и предметы на столе; мятно-голубые отблески.'
   ];
   var h=crumbs([{t:'Институт',h:'#'},{t:'Лаборатория 0'+(v.idx+1)}])+
-    '<section class="volume-hero"><div class="volume-heading"><div class="kicker">ЛАБОРАТОРИЯ 0'+(v.idx+1)+' / КОМНАТА '+(101+v.idx)+'</div><h1 class="ptitle">'+esc(labTitles[v.idx])+'</h1><div class="muted">'+v.chapters+' '+plural(v.chapters,'глава','главы','глав')+' · '+v.works+' '+plural(v.works,'работа','работы','работ')+'</div></div>'+
+    '<section class="volume-hero"><div class="volume-heading"><div class="kicker">ЛАБОРАТОРИЯ 0'+(v.idx+1)+' / СЕКТОР '+(101+v.idx)+'</div><h1 class="ptitle">'+esc(labTitles[v.idx])+'</h1><div class="muted">'+v.chapters+' '+plural(v.chapters,'глава','главы','глав')+' · '+v.works+' '+plural(v.works,'работа','работы','работ')+'</div></div>'+
     imageSlot('volume-image','Интерьер лаборатории: '+scenes[v.idx],'16:9','1600 × 900 px','35 мм · камера на высоте 1,6 м · '+hints[v.idx])+'</section>';
   var fronts=v.secs.filter(function(s){return s.kind==='front'}),tail=v.secs.filter(function(s){return s.kind==='back'||s.kind==='appendix'}),chs=v.secs.filter(function(s){return s.kind==='chapter'});
   h+='<h2 class="h">Начало тома</h2><div class="plain">'+fronts.map(function(s){return '<a class="row" href="#'+s.sid+'"><span class="cn">·</span>'+esc(s.title)+'</a>'}).join('')+'</div>';
@@ -388,7 +388,7 @@ function updNav(r){
 function updOsd(r){
   var v=r.v||null,t='ГЛАВНЫЙ ХОЛЛ / КАТАЛОГ';
   if(r.t==='about')t='СПРАВКА / О СЕРИИ';
-  if(v)t='КОМНАТА '+(101+v.idx)+' / ТОМ '+v.id;
+  if(v)t='ЛАБОРАТОРИЯ '+(101+v.idx)+' / ТОМ '+v.id;
   $('#osdt').textContent=t;
 }
 function applyHl(root){
