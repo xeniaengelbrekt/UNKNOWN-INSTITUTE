@@ -15,14 +15,13 @@
       <h1>UNKNOWN INSTITUTE</h1>
     </a>
     <div class="header-identity">
-      <span class="header-series">СЕРИЯ ЛАБОРАТОРНЫХ ПРАКТИКУМОВ</span>
-      <span class="building-mark" id="osdt">ГЛАВНЫЙ ХОЛЛ / ВХОД</span>
+      <a class="header-cta" href="#about">УЗНАТЬ О ПРОЕКТЕ <span aria-hidden="true">↗</span></a>
+      <span class="header-series" id="osdt">ЦИФРОВОЙ АРХИВ · 5 ЛАБОРАТОРИЙ</span>
     </div>
   </div>
 </header>
 <nav class="nav" aria-label="Разделы"><div class="in">
-  <a class="nl" href="#" data-n="home">Институт</a>
-  <a class="nl" href="#about" data-n="about">О серии</a>
+  <a class="nl" href="#" data-n="home">Главный холл</a>
   <span class="sp"></span>
   <div class="tools"><button class="btn sm" id="fzDn" type="button" aria-label="Уменьшить шрифт текста" title="Меньше текст">A−</button><button class="btn sm" id="fzUp" type="button" aria-label="Увеличить шрифт текста" title="Больше текст">A+</button><button class="btn sm" id="thBtn" type="button" aria-label="Переключить тему"></button></div>
   <input type="search" id="hq" placeholder="Поиск по всем томам  ( / )" aria-label="Поиск по всем томам" autocomplete="off">
@@ -284,29 +283,32 @@ function imageSlot(cls,label,ratio,dimensions,hint){
     '<figcaption class="slot-bottom"><span class="slot-size">Рекомендуемый размер: '+esc(dim)+'</span><span class="slot-ratio">'+esc(ratio)+'</span></figcaption></figure>';
 }
 function homeView(){
-  var heroHint='35 мм · камера на высоте 1,6 м · фронтальная вспышка на переднем плане · холодный сумеречный свет в глубине';
-  var h='<section class="institute-hero"><div class="arrival-copy"><div class="kicker">ГЛАВНЫЙ КОРПУС / ВХОД</div><h2 class="hero-title">Пять лабораторий<br><em>одного института</em></h2><p class="hero-note">Архив серии «Видеоокулография в научных и прикладных исследованиях».</p><div class="hero-meta"><span>ВХОДНОЙ ХОЛЛ</span><span class="separator">·</span><span>ПЕРВЫЙ ЭТАЖ</span></div></div>'+
-    '<div class="arrival-photo">'+imageSlot('hero-image','Главный холл: стойка или стол в переднем плане, длинный пустой коридор уходит в пастельно-голубую и лиловую глубину','16:9','1600 × 900 px',heroHint)+'<div class="photo-caption">ГЛАВНЫЙ ХОЛЛ / КОРПУС 01</div></div></section>';
-  h+='<section class="lab-section"><div class="section-intro"><div class="kicker">ПЕРВЫЙ ЭТАЖ / ПЛАН ПОМЕЩЕНИЙ</div><h2 class="section-title">Лаборатории</h2><p>Пять томов — пять отдельных помещений. Порядок соответствует последовательности издания.</p></div><div class="lab-list">'+V.map(function(v){
-    var names=['Айтрекинг: лабораторный практикум по когнитивной психологии','Айтрекинг: лабораторный практикум по психологии среды','Айтрекинг: лабораторный практикум по визуальной культуре','Айтрекинг: лабораторный практикум по социальной психологии','Айтрекинг: арт-практикум'];
-    var scenes=[
-      'Рабочие станции и старые ЭЛТ-мониторы; бумажные протоколы на ближнем столе',
-      'Пустой переход между помещениями; окно и длинная перспектива коридора',
-      'Просмотровая комната: экран, световой стол и несколько пустых рам',
-      'Семинарная комната: длинный стол, пустые стулья, следы недавней работы',
-      'Медиамастерская: проектор, ЭЛТ-мониторы и экспериментальные материалы'
-    ];
-    var hints=[
-      'Вспышка выявляет клавиатуру и бумаги; в глубине — холодный свет мониторов.',
-      'Съёмка по оси коридора; в конце окна с лавандово-голубым сумеречным светом.',
-      'Вспышка освещает один объект в переднем плане; проектор оставляет мягкий свет на стене.',
-      'Фронтальная вспышка на ближнем стуле; дальний конец комнаты растворяется в розово-сером сумраке.',
-      'Тёплый свет вспышки на предметах; экраны и проекция дают мятно-голубое свечение.'
-    ];
-    var rooms=['101','102','103','104','105'];
-    return '<a class="lab-entry" data-v="'+v.id+'" href="#'+v.id+'"><div class="lab-serial"><span>ЛАБ.</span><strong>0'+(v.idx+1)+'</strong><small>ЛАБ. '+rooms[v.idx]+'</small></div><div class="lab-content"><div class="lab-room">ЛАБОРАТОРИЯ '+rooms[v.idx]+' / ТОМ '+v.id+'</div><h3>'+esc(names[v.idx])+'</h3><p>'+esc(scenes[v.idx])+'</p><span class="lab-enter">ВОЙТИ В ЛАБОРАТОРИЮ <b>↗</b></span></div><div class="lab-photo">'+imageSlot('','Фрагмент интерьера: '+scenes[v.idx],'4:3','1200 × 900 px','35 мм · высота 1,6 м · фронтальная вспышка · плёночное зерно. '+hints[v.idx])+'</div></a>'}).join('')+'</div></section>';
-  if(S.last&&WID[S.last.split('/')[0]]){var lw=WID[S.last.split('/')[0]];h+='<div class="cont"><span class="muted">Последняя открытая работа:</span><a class="btn" href="#'+esc(S.last)+'">'+lw.id+' · '+esc(lw.title)+'</a></div>'}
-  h+='<section class="search-section"><h2 class="h">Поиск по архиву</h2><div class="panel"><div class="sbox"><input type="search" id="bq" placeholder="Поиск по текстам пяти томов" value="'+esc(S.q)+'" autocomplete="off" aria-label="Поиск по всем томам"><kbd>/</kbd></div><div class="shint">Поиск по полному тексту всех томов. Достаточно начала слова: «моргани» найдёт «моргания» и «морганий».</div></div><div id="results">'+resultsHtml()+'</div></section>';
+  var names=[
+    'Айтрекинг: лабораторный практикум по когнитивной психологии',
+    'Айтрекинг: лабораторный практикум по психологии среды',
+    'Айтрекинг: лабораторный практикум по визуальной культуре',
+    'Айтрекинг: лабораторный практикум по социальной психологии',
+    'Айтрекинг: арт-практикум'
+  ];
+  var descriptions=[
+    'Экспериментальные методы исследования внимания, восприятия и когнитивных процессов.',
+    'Восприятие окружающей среды и особенности зрительного опыта в пространстве.',
+    'Визуальные образы, культурные контексты и способы организации зрительного опыта.',
+    'Зрительное восприятие другого человека и социальные аспекты взаимодействия.',
+    'Практическая работа с визуальным исследованием и художественными методами.'
+  ];
+  var h='<section class="hall-intro">'+
+    '<div class="hall-kicker">UNKNOWN INSTITUTE <span> / </span> ГЛАВНЫЙ ХОЛЛ</div>'+
+    '<div class="hall-grid"><h2 class="hall-title">Пять лабораторий<br><em>одного института</em></h2>'+
+    '<div class="hall-description"><p>Цифровой архив серии «Видеоокулография в научных и прикладных исследованиях».</p><p>Пять лабораторных практикумов собраны в одном пространстве. Выберите лабораторию, чтобы перейти к соответствующему тому, его главам и практическим работам.</p></div></div>'+
+  '</section>';
+  h+='<section class="lab-section"><div class="lab-heading"><span class="kicker">СТРУКТУРА АРХИВА</span><h2>Лаборатории</h2></div><div class="lab-list">'+V.map(function(v){
+    return '<a class="lab-entry" data-v="'+v.id+'" href="#'+v.id+'">'+
+      '<span class="lab-number">'+('0'+(v.idx+1))+'</span>'+
+      '<span class="lab-copy"><span class="lab-label">ЛАБОРАТОРИЯ '+v.id+'</span>'+
+      '<strong>'+esc(names[v.idx])+'</strong><span class="lab-description">'+esc(descriptions[v.idx])+'</span></span>'+
+      '<span class="lab-arrow" aria-hidden="true">↗</span></a>';
+  }).join('')+'</div></section>';
   return h;
 }
 function refreshResults(){var r=$('#results');if(r)r.innerHTML=resultsHtml()}
@@ -375,7 +377,29 @@ function workView(w,ti){
   return h;
 }
 function aboutView(){
-  return crumbs([{t:'Серия',h:'#'},{t:'О справочнике'}])+'<div class="kicker">Справка</div><h1 class="ptitle">О справочнике</h1><div class="about-empty">Раздел пока пуст.</div>';
+  var names=[
+    'Айтрекинг: лабораторный практикум по когнитивной психологии',
+    'Айтрекинг: лабораторный практикум по психологии среды',
+    'Айтрекинг: лабораторный практикум по визуальной культуре',
+    'Айтрекинг: лабораторный практикум по социальной психологии',
+    'Айтрекинг: арт-практикум'
+  ];
+  var descriptions=[
+    'Внимание, восприятие и когнитивные процессы.',
+    'Зрительное восприятие окружающей среды.',
+    'Визуальные образы и культура.',
+    'Восприятие человека и социальное взаимодействие.',
+    'Визуальное исследование и художественная практика.'
+  ];
+  var h=crumbs([{t:'Главный холл',h:'#'},{t:'О проекте'}])+
+    '<section class="about-project"><div class="kicker">UNKNOWN INSTITUTE / О ПРОЕКТЕ</div>'+
+    '<h1 class="ptitle">О проекте</h1>'+
+    '<p class="about-lead">UNKNOWN INSTITUTE — цифровое пространство серии «Видеоокулография в научных и прикладных исследованиях».</p>'+
+    '<p class="about-text">Архив организован как пять лабораторий. Каждая соответствует отдельному практикуму и открывает свой том с оглавлением, главами и практическими работами.</p>'+
+    '<div class="about-directory"><h2>Состав архива</h2><div class="about-links">'+V.map(function(v){
+      return '<a href="#'+v.id+'"><span class="about-link-no">0'+(v.idx+1)+'</span><span class="about-link-copy"><strong>'+esc(names[v.idx])+'</strong><small>'+esc(descriptions[v.idx])+'</small></span><span class="about-link-arrow">↗</span></a>';
+    }).join('')+'</div></div></section>';
+  return h;
 }
 
 /* ---------- отрисовка ---------- */
