@@ -1,23 +1,22 @@
-<title>Справочник видеоокулографии</title>
+<title>UNKNOWN INSTITUTE — цифровой архив</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Tektur:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
 /*STYLE*/
 </style>
 
 <div class="haze" aria-hidden="true"></div>
 <header class="top">
-  <svg class="motif" aria-hidden="true" viewBox="0 0 520 150" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor"><g stroke-opacity=".22"><path d="M0 50H520M0 100H520M130 0V150M260 0V150M390 0V150"/></g><path d="M40 118L120 62L205 92L292 30L372 78L452 40L500 96" stroke-width="1.5" stroke-opacity=".8"/><g fill="currentColor" fill-opacity=".16" stroke-width="1.5"><circle cx="40" cy="118" r="9"/><circle cx="120" cy="62" r="17"/><circle cx="205" cy="92" r="8"/><circle cx="292" cy="30" r="21"/><circle cx="372" cy="78" r="12"/><circle cx="452" cy="40" r="15"/><circle cx="500" cy="96" r="7"/></g></svg>
-  <div class="in">
-    <a class="brand" href="#"><div class="sub">Справочник автора · 5 томов</div><h1>Видеоокулография в научных и прикладных исследованиях</h1></a>
-    <div class="osd" id="osd"><i></i><span id="osdt">CH 00 · СЕРИЯ</span></div>
-  </div>
+  <svg class="motif" aria-hidden="true" viewBox="0 0 470 150" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor">
+    <g stroke-width="1"><path d="M170 8V142M235 8V142M300 8V142M365 8V142M430 8V142M145 35H455M145 75H455M145 115H455" stroke-opacity=".45"/><path d="M170 8H235V35H300V75H365V115H430V142M170 142H235V115H300V75H365V35H430V8" stroke-opacity=".85"/><rect x="181" y="46" width="42" height="22"/><rect x="246" y="86" width="42" height="22"/><rect x="311" y="46" width="42" height="22"/><rect x="376" y="86" width="42" height="22"/></g><g fill="currentColor"><circle cx="170" cy="8" r="3"/><circle cx="430" cy="142" r="3"/></g>
+  </svg>
+  <div class="in"><a class="brand" href="#"><div class="sub">INSTITUTE DIRECTORY / DIGITAL ARCHIVE</div><h1>UNKNOWN INSTITUTE</h1></a><div class="osd" id="osd"><i></i><span id="osdt">ARCHIVE 05 / READY</span></div></div>
 </header>
 <nav class="nav" aria-label="Разделы"><div class="in">
-  <a class="nl" href="#" data-n="home">Главная</a>
-  <a class="nl" href="#about" data-n="about">О справочнике</a>
+  <a class="nl" href="#" data-n="home">План института</a>
+  <a class="nl" href="#about" data-n="about">О серии</a>
   <span class="sp"></span>
   <div class="tools"><button class="btn sm" id="fzDn" type="button" aria-label="Уменьшить шрифт текста" title="Меньше текст">A−</button><button class="btn sm" id="fzUp" type="button" aria-label="Увеличить шрифт текста" title="Больше текст">A+</button><button class="btn sm" id="thBtn" type="button" aria-label="Переключить тему"></button></div>
   <input type="search" id="hq" placeholder="Поиск по всем томам  ( / )" aria-label="Поиск по всем томам" autocomplete="off">
@@ -254,13 +253,21 @@ function resultsHtml(){
   });
   return h;
 }
-function imageSlot(cls,label,ratio){return '<div class="image-slot '+(cls||'')+'" style="--slot-ratio:'+ratio.replace(':',' / ')+'" aria-label="Место для изображения"><span class="slot-mark">IMAGE / '+esc(ratio)+'</span><span class="slot-label">'+esc(label)+'</span><span class="slot-size">Изображение будет добавлено позже</span></div>'}
+function imageSlot(cls,label,ratio,dimensions){
+  var dim=dimensions||'1200 × 900 px';
+  return '<figure class="image-slot '+(cls||'')+'" style="--slot-ratio:'+ratio.replace(':',' / ')+'" role="img" aria-label="'+esc(label)+'. Рекомендуемый размер '+esc(dim)+'.">'+
+    '<div class="slot-top"><span class="slot-mark">VISUAL FILE / '+esc(ratio)+'</span><span class="slot-state">NOT INSTALLED</span></div>'+
+    '<div class="slot-center"><span class="slot-label">'+esc(label)+'</span></div>'+
+    '<figcaption class="slot-bottom"><span class="slot-size">Рекомендуемый кадр: '+esc(dim)+'</span><span class="slot-ratio">'+esc(ratio)+'</span></figcaption></figure>';
+}
 function homeView(){
-  var h='<section class="institute-hero"><div class="hero-copy"><div class="kicker">Научный институт · архив пяти томов</div><h2 class="hero-title">Институт<br><em>восприятия</em></h2><p class="hero-note">Пять лабораторий. Пять практикумов. Исследование начинается с входа.</p><div class="hero-meta">АРХИВ ОТКРЫТ <span>／</span> 5 ЛАБОРАТОРИЙ</div></div>'+imageSlot('hero-image','Главный холл института','16:9')+'<div class="hero-caption">ВХОДНОЙ ХОЛЛ / КОРПУС 01</div></section>';
-  h+='<section class="lab-section"><div class="section-intro"><div class="kicker">План института</div><h2 class="section-title">Лаборатории</h2><p>Выберите лабораторию, чтобы открыть соответствующий том.</p></div><div class="lab-grid">'+V.map(function(v){
+  var h='<section class="institute-hero"><div class="hero-copy"><div class="kicker">Building A / Institute directory</div><h2 class="hero-title">Институт<br><em>восприятия</em></h2><p class="hero-note">Пять лабораторий. Пять самостоятельных практикумов. Один архив научного института.</p><div class="hero-meta"><span>ARCHIVE STATUS</span><strong>AVAILABLE</strong><span class="separator">/</span><span>05 LABORATORIES</span></div></div>'+
+    imageSlot('hero-image','Главный холл института / вид на вход и коридор','16:9','1600 × 900 px')+'<div class="hero-caption">BUILDING A / ENTRANCE HALL / IMAGE 001</div></section>';
+  h+='<section class="lab-section"><div class="section-intro"><div class="kicker">Floor directory / 01—05</div><h2 class="section-title">Лаборатории института</h2><p>Выберите лабораторию, чтобы открыть соответствующий том архива.</p></div><div class="lab-grid">'+V.map(function(v){
     var names=['Айтрекинг: лабораторный практикум по когнитивной психологии','Айтрекинг: лабораторный практикум по психологии среды','Айтрекинг: лабораторный практикум по визуальной культуре','Айтрекинг: лабораторный практикум по социальной психологии','Айтрекинг: арт-практикум'];
-    var labels=['Экспериментальная лаборатория','Лаборатория среды','Кабинет визуальных исследований','Комната групповых исследований','Медиалаборатория'];
-    return '<a class="lab-card" data-v="'+v.id+'" href="#'+v.id+'"><div class="lab-image">'+imageSlot('','Лаборатория '+(v.idx+1),'4:3')+'</div><div class="lab-info"><div class="lab-index">ЛАБОРАТОРИЯ 0'+(v.idx+1)+' <span>КОМНАТА '+(101+v.idx)+'</span></div><h3>'+esc(names[v.idx])+'</h3><div class="lab-foot"><span>'+esc(labels[v.idx])+'</span><span class="lab-arrow">↗</span></div></div></a>'}).join('')+'</div></section>';
+    var scenes=['Компьютерная лаборатория / рабочие станции и старые мониторы','Лаборатория среды / пустой коридор и окно','Архив визуальной культуры / пустая галерея или просмотровый зал','Комната групповых исследований / длинный стол и пустые стулья','Арт-лаборатория / проектор, CRT-мониторы и рабочее оборудование'];
+    var rooms=['ROOM 101','ROOM 102','ROOM 103','ROOM 104','ROOM 105'];
+    return '<a class="lab-card" data-v="'+v.id+'" href="#'+v.id+'" aria-label="Открыть '+esc(names[v.idx])+'"><div class="lab-image">'+imageSlot('','Лаборатория 0'+(v.idx+1)+' / '+scenes[v.idx],'4:3','1200 × 900 px')+'</div><div class="lab-info"><div class="lab-index">LABORATORY 0'+(v.idx+1)+' <span>'+rooms[v.idx]+'</span></div><h3>'+esc(names[v.idx])+'</h3><div class="lab-foot"><span>'+esc(scenes[v.idx].split(' / ')[0])+'</span><span class="lab-arrow">↗</span></div></div></a>'}).join('')+'</div></section>';
   if(S.last&&WID[S.last.split('/')[0]]){var lw=WID[S.last.split('/')[0]];h+='<div class="cont"><span class="muted">Последняя открытая работа:</span><a class="btn" href="#'+esc(S.last)+'">'+lw.id+' · '+esc(lw.title)+'</a></div>'}
   h+='<section class="search-section"><h2 class="h">Поиск по архиву</h2><div class="panel"><div class="sbox"><input type="search" id="bq" placeholder="Слово или начало слова по всем томам" value="'+esc(S.q)+'" autocomplete="off" aria-label="Поиск по всем томам"><kbd>/</kbd></div><div class="shint">Ищет по полному тексту всех томов. Достаточно начала слова: «моргани» найдёт «моргания» и «морганий».</div></div><div id="results">'+resultsHtml()+'</div></section>';
   return h;
@@ -269,15 +276,15 @@ function refreshResults(){var r=$('#results');if(r)r.innerHTML=resultsHtml()}
 
 function volView(v){
   var labTitles=['Айтрекинг: лабораторный практикум по когнитивной психологии','Айтрекинг: лабораторный практикум по психологии среды','Айтрекинг: лабораторный практикум по визуальной культуре','Айтрекинг: лабораторный практикум по социальной психологии','Айтрекинг: арт-практикум'];
-  var h=crumbs([{t:'Институт',h:'#'},{t:'Лаборатория 0'+(v.idx+1)}])+'<section class="volume-hero">'+imageSlot('volume-image','Лаборатория 0'+(v.idx+1)+' / интерьер','16:9')+'<div class="volume-heading"><div class="kicker">Лаборатория 0'+(v.idx+1)+' · Том '+v.id+'</div><h1 class="ptitle">'+esc(labTitles[v.idx])+'</h1><div class="muted">'+v.chapters+' '+plural(v.chapters,'глава','главы','глав')+' · '+v.works+' '+plural(v.works,'работа','работы','работ')+'</div></div></section>';
+  var scenes=['Компьютерная лаборатория / рабочие станции и старые мониторы','Лаборатория среды / пустой коридор и окно','Архив визуальной культуры / пустая галерея или просмотровый зал','Комната групповых исследований / длинный стол и пустые стулья','Арт-лаборатория / проектор, CRT-мониторы и рабочее оборудование'];
+  var h=crumbs([{t:'Институт',h:'#'},{t:'Лаборатория 0'+(v.idx+1)}])+'<section class="volume-hero">'+imageSlot('volume-image','Лаборатория 0'+(v.idx+1)+' / '+scenes[v.idx],'16:9','1600 × 900 px')+'<div class="volume-heading"><div class="kicker">Laboratory 0'+(v.idx+1)+' / Том '+v.id+'</div><h1 class="ptitle">'+esc(labTitles[v.idx])+'</h1><div class="muted">'+v.chapters+' '+plural(v.chapters,'глава','главы','глав')+' · '+v.works+' '+plural(v.works,'работа','работы','работ')+'</div></div></section>';
   var fronts=v.secs.filter(function(s){return s.kind==='front'}),tail=v.secs.filter(function(s){return s.kind==='back'||s.kind==='appendix'}),chs=v.secs.filter(function(s){return s.kind==='chapter'});
   h+='<h2 class="h">Начало тома</h2><div class="plain">'+fronts.map(function(s){return '<a class="row" href="#'+s.sid+'"><span class="cn">·</span>'+esc(s.title)+'</a>'}).join('')+'</div>';
   h+='<h2 class="h">Главы и работы</h2><div class="cont" style="margin:0 0 6px"><button class="btn sm" data-act="expand">Развернуть все</button><button class="btn sm" data-act="collapse">Свернуть</button></div><div class="tree">';
   var lastPart=null;
   chs.forEach(function(s){
     if(s.part&&s.part!==lastPart){lastPart=s.part;h+='<div class="part"><h3>'+esc(s.part)+'</h3>'+(s.part_subtitle?'<p>'+esc(s.part_subtitle)+'</p>':'')+'</div>'}
-    h+='<details><summary><span class="cn">'+s.number+'</span><span>'+esc(s.title)+'</span></summary><ul><li><span class="wn">·</span><a href="#'+s.sid+'">Вступление и обзор теорий главы</a></li>'+
-      s.works.map(function(w){return '<li><span class="wn">'+w.number+'</span><a href="'+workHref(w)+'">'+esc(w.title)+'</a></li>'}).join('')+'</ul></details>'});
+    h+='<details><summary><span class="cn">'+s.number+'</span><span>'+esc(s.title)+'</span></summary><ul><li><span class="wn">·</span><a href="#'+s.sid+'">Вступление и обзор теорий главы</a></li>'+s.works.map(function(w){return '<li><span class="wn">'+w.number+'</span><a href="'+workHref(w)+'">'+esc(w.title)+'</a></li>'}).join('')+'</ul></details>'});
   h+='</div>';
   if(tail.length)h+='<h2 class="h">Заключение и приложения</h2><div class="plain">'+tail.map(function(s){return '<a class="row" href="#'+s.sid+'"><span class="cn">·</span>'+esc(s.title)+'</a>'}).join('')+'</div>';
   return h;
@@ -327,9 +334,9 @@ function updNav(r){
   document.body.classList.toggle('is-home',r.t==='home');
 }
 function updOsd(r){
-  var v=r.v||null,t='CH 00 · СЕРИЯ';
-  if(r.t==='about')t='INFO';
-  if(v){t='CH 0'+(v.idx+1)+' · ТОМ '+v.id;if(r.t==='work')t+=' · '+r.w.number;else if(r.t==='sec'&&r.s.kind==='chapter')t+=' · ГЛ. '+r.s.number}
+  var v=r.v||null,t='ARCHIVE 05 / READY';
+  if(r.t==='about')t='DIRECTORY / INFO';
+  if(v){t='LAB 0'+(v.idx+1)+' / VOL '+v.id;if(r.t==='work')t+=' / WORK '+r.w.number;else if(r.t==='sec'&&r.s.kind==='chapter')t+=' / CH '+r.s.number}
   $('#osdt').textContent=t;
 }
 function applyHl(root){
@@ -355,7 +362,7 @@ function render(forced){
   else if(!(r.t==='work'&&prevWork===(r.w&&r.w.id))&&!(r.t==='sec'&&prevWork===r.s.sid))S.hl=null;
   var vol=r.v||null;
   if(vol)document.body.setAttribute('data-vol',vol.id);else document.body.removeAttribute('data-vol');
-  document.title=(r.t==='home'?'Справочник видеоокулографии':(r.t==='work'?r.w.id+' · '+r.w.title:r.t==='sec'?r.s.title:r.t==='vol'?volName(vol):'О справочнике')+' — Справочник видеоокулографии');
+  document.title=(r.t==='home'?'UNKNOWN INSTITUTE':(r.t==='work'?r.w.id+' · '+r.w.title:r.t==='sec'?r.s.title:r.t==='vol'?volName(vol):'О справочнике')+' — UNKNOWN INSTITUTE');
   var sameWork=r.t==='work'&&prevWork===r.w.id;
   var html='';
   if(r.t==='home')html=homeView();else if(r.t==='vol')html=volView(r.v);else if(r.t==='sec')html=secView(r.s);
