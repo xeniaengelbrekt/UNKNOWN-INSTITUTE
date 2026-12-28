@@ -28,7 +28,24 @@
 <script>
 (function(){
 'use strict';
-var DATA=JSON.parse(document.getElementById('data').textContent);
+function prepareData(data,facets){
+  var about=[];
+  data.volumes.forEach(function(v){
+    var keep=[];
+    v.sections.forEach(function(s){
+      if(s.title.trim()==='Об авторе'){about.push({volume:v.id,text_md:s.text_md});return}
+      (s.works||[]).forEach(function(w){
+        if(!facets[w.id])throw new Error('Не найдена разметка лабораторной работы '+w.id);
+        w.facets=facets[w.id];delete w.facets_auto;
+      });
+      keep.push(s);
+    });
+    v.sections=keep;
+  });
+  data.about_author=about;
+  return data;
+}
+function start(DATA){
 var $=function(s,r){return (r||document).querySelector(s)};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function norm(s){return s.toLowerCase().replace(/ё/g,'е')}
@@ -445,5 +462,18 @@ $('#hq').value=S.q;
 window.addEventListener('hashchange',function(){render()});
 render();
 window.__ref={W:W,V:V,S:S,runSearch:runSearch,route:route,render:render,nav:nav,NAME:NAME};
+}
+var inlineData=document.getElementById('data').textContent.trim();
+if(inlineData){
+  start(JSON.parse(inlineData));
+}else{
+  function getJson(path){return fetch(path).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status+' при загрузке '+path);return r.json()})}
+  Promise.all([getJson('./series.json'),getJson('./facets.json')]).then(function(files){
+    start(prepareData(files[0],files[1]));
+  }).catch(function(err){
+    var view=document.getElementById('view');
+    if(view)view.innerHTML='<div class="about-empty"><strong>АРХИВ ВРЕМЕННО НЕДОСТУПЕН</strong><p>Не удалось загрузить данные томов. Обновите страницу позднее.</p><small>'+String(err.message||err)+'</small></div>';
+  });
+}
 })();
 </script>
