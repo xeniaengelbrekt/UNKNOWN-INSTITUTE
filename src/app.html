@@ -1,0 +1,442 @@
+<title>Справочник видеоокулографии</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Tektur:wght@500;600;700&display=swap">
+<style>
+/*STYLE*/
+</style>
+
+<div class="haze" aria-hidden="true"></div>
+<header class="top">
+  <svg class="motif" aria-hidden="true" viewBox="0 0 520 150" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor"><g stroke-opacity=".22"><path d="M0 50H520M0 100H520M130 0V150M260 0V150M390 0V150"/></g><path d="M40 118L120 62L205 92L292 30L372 78L452 40L500 96" stroke-width="1.5" stroke-opacity=".8"/><g fill="currentColor" fill-opacity=".16" stroke-width="1.5"><circle cx="40" cy="118" r="9"/><circle cx="120" cy="62" r="17"/><circle cx="205" cy="92" r="8"/><circle cx="292" cy="30" r="21"/><circle cx="372" cy="78" r="12"/><circle cx="452" cy="40" r="15"/><circle cx="500" cy="96" r="7"/></g></svg>
+  <div class="in">
+    <a class="brand" href="#"><div class="sub">Справочник автора · 5 томов</div><h1>Видеоокулография в научных и прикладных исследованиях</h1></a>
+    <div class="osd" id="osd"><i></i><span id="osdt">CH 00 · СЕРИЯ</span></div>
+  </div>
+</header>
+<nav class="nav" aria-label="Разделы"><div class="in">
+  <a class="nl" href="#" data-n="home">Главная</a>
+  <a class="nl" href="#about" data-n="about">О справочнике</a>
+  <span class="sp"></span>
+  <div class="tools"><button class="btn sm" id="fzDn" type="button" aria-label="Уменьшить шрифт текста" title="Меньше текст">A−</button><button class="btn sm" id="fzUp" type="button" aria-label="Увеличить шрифт текста" title="Больше текст">A+</button><button class="btn sm" id="thBtn" type="button" aria-label="Переключить тему"></button></div>
+  <input type="search" id="hq" placeholder="Поиск по всем томам  ( / )" aria-label="Поиск по всем томам" autocomplete="off">
+</div></nav>
+<main><div class="in" id="view"></div></main>
+<div id="tip" hidden></div>
+
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+(function(){
+'use strict';
+var DATA=JSON.parse(document.getElementById('data').textContent);
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function norm(s){return s.toLowerCase().replace(/ё/g,'е')}
+function cleanT(s){return s.replace(/^\*+|\*+$/g,'').trim()}
+function plural(n,a,b,c){var m=n%100,k=n%10;return (m>10&&m<20)?c:k==1?a:(k>1&&k<5)?b:c}
+
+/* ---------- хранилище ---------- */
+var mem={};
+var store={get:function(k){try{var v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return mem[k]==null?null:mem[k]}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}}};
+var saved=store.get('vo-ref-state')||{};
+var S={q:saved.q||'',last:saved.last||'',stack:!!saved.stack,hl:null,hlNext:null,hlQ:''};
+function saveState(){store.set('vo-ref-state',{q:S.q,last:S.last,stack:S.stack})}
+
+/* ---------- модель ---------- */
+var UNSURE={fix_t:'Суммарная длительность фиксаций',visit_t:'Суммарное время посещений области',MeanPupil_mm:'Средний диаметр зрачка',
+ GTE_pooled:'Энтропия переходов по суммарной матрице группы',SGE_pooled:'Стационарная энтропия по суммарной матрице группы',
+ flag_low_data:'Флаг недостаточности данных',AU6:'Индекс искренней улыбки, компонент AU6',AU12:'Индекс искренней улыбки, компонент AU12',
+ __outside:'Служебная область «Вне зон»',n_transitions:'Число переходов',n_aoi_active:'Число активных областей',sacc_l_cv:'Разброс длин саккад',
+ H_max_bits:'Верхняя граница энтропии, бит',ENTROPY_BY_AOI:'Раздел выгрузки: энтропия по областям',SGE_bits:'Стационарная энтропия, бит',
+ GTE_bits:'Энтропия переходов, бит',GTE_ci_low:'Энтропия переходов: нижняя граница интервала',GTE_ci_high:'Энтропия переходов: верхняя граница интервала',
+ outside_included:'Признак включения области «Вне зон»'};
+var NAME={};
+Object.keys(DATA.glossary).forEach(function(k){NAME[k]=DATA.glossary[k].name});
+Object.keys(UNSURE).forEach(function(k){if(!NAME[k])NAME[k]=UNSURE[k]+' (уточнить)'});
+var CH_ORDER=['движения глаз','диаметр зрачка','моргания','КГР','ЭМГ','пульс','мимика','голос'];
+
+var V=DATA.volumes,VID={},SEC={},W=[],WID={};
+function slugOf(t){var w=t.split(/\s+/),s=norm(w[0]);if(s.length<4&&w[1])s+='-'+norm(w[1]);return s}
+V.forEach(function(v,vi){
+  VID[v.id]=v;v.idx=vi;v.secs=v.sections;v.chapters=0;v.works=0;
+  v.sections.forEach(function(s,si){
+    s.vol=v;s.sid=s.kind==='chapter'?v.id+'-'+s.number:v.id+'-s'+si;SEC[s.sid]=s;
+    if(s.kind==='chapter')v.chapters++;
+    s.works.forEach(function(w){
+      w.f=w.facets;w.vol=v;w.sec=s;w.gi=W.length;W.push(w);WID[w.id]=w;v.works++;
+      w.tabs=w.sections.map(function(t){return cleanT(t.title)});
+      w.slugs=[];w.tabs.forEach(function(t,i){var s2=slugOf(t);if(w.slugs.indexOf(s2)>=0)s2+='-'+(i+1);w.slugs.push(s2)});
+    });
+  });
+});
+
+/* ---------- Markdown ---------- */
+var SPAN='\u0001',SPANE='\u0002';
+function inline(src){
+  var spans=[];
+  var t=src.replace(/`([^`\n]+)`/g,function(_,c){
+    var h=esc(c).replace(/[A-Za-z_][A-Za-z0-9_%]*/g,function(k){return NAME[k]?'<span class="key" data-key="'+esc(k)+'">'+k+'</span>':k});
+    spans.push('<code>'+h+'</code>');return SPAN+(spans.length-1)+SPANE});
+  t=esc(t);
+  t=t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  t=t.replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![*\w])/g,'$1<em>$2</em>');
+  return t.replace(/\u0001(\d+)\u0002/g,function(_,i){return spans[+i]});
+}
+function md2html(md){
+  var L=(md||'').replace(/\r/g,'').split('\n'),out=[],i=0,n=L.length;
+  function isBlock(l){return /^(#{2,3} |> ?|\|)/.test(l)||/^[-*] /.test(l)||/^\d+\. /.test(l)}
+  while(i<n){
+    var l=L[i];
+    if(!l.trim()){i++;continue}
+    var m;
+    if((m=/^(#{2,3}) (.*)$/.exec(l))){out.push('<h'+(m[1].length+1)+'>'+inline(m[2])+'</h'+(m[1].length+1)+'>');i++;continue}
+    if(/^> ?/.test(l)){var q=[],cur=[];
+      while(i<n){var x=L[i];
+        if(/^> ?/.test(x)){cur.push(x.replace(/^> ?/,''));i++}
+        else if(!x.trim()){var j=i;while(j<n&&!L[j].trim())j++;if(j<n&&/^> ?/.test(L[j])){if(cur.length)q.push(cur.join(' '));cur=[];i=j}else break}
+        else break}
+      if(cur.length)q.push(cur.join(' '));
+      out.push('<blockquote>'+q.map(function(p){return '<p>'+inline(p)+'</p>'}).join('')+'</blockquote>');continue}
+    if(/^\|/.test(l)){var rows=[];while(i<n&&/^\|/.test(L[i])){rows.push(L[i]);i++}
+      var cells=function(r){return r.replace(/^\||\|\s*$/g,'').split('|').map(function(c){return c.trim()})};
+      var head=cells(rows[0]),body=rows.slice(/^\|\s*:?-{2,}/.test(rows[1]||'')?2:1).map(cells);
+      out.push('<div class="tw" tabindex="0"><table><thead><tr>'+head.map(function(c){return '<th>'+inline(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
+        body.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+inline(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>');continue}
+    if(/^[-*] /.test(l)||/^\d+\. /.test(l)){var ord=/^\d+\. /.test(l),re=ord?/^\d+\. /:/^[-*] /,items=[];
+      while(i<n&&re.test(L[i])){var it=[L[i].replace(re,'')];i++;
+        while(i<n&&L[i].trim()&&!isBlock(L[i])){it.push(L[i].trim());i++}
+        items.push(it.join(' '))}
+      out.push('<'+(ord?'ol':'ul')+'>'+items.map(function(t){return '<li>'+inline(t)+'</li>'}).join('')+'</'+(ord?'ol':'ul')+'>');continue}
+    var p=[l.trim()];i++;
+    while(i<n&&L[i].trim()&&!isBlock(L[i])){p.push(L[i].trim());i++}
+    out.push('<p>'+inline(p.join(' '))+'</p>');
+  }
+  return out.join('\n');
+}
+var HC={};
+function rendered(key,md){return HC[key]||(HC[key]=md2html(md))}
+
+/* ---------- поиск ---------- */
+function plain(md){return (md||'').replace(/`/g,'').replace(/\*\*/g,'').replace(/(^|[^\w*])\*(?=\S)/g,'$1').replace(/\*(?=[^\w*]|$)/g,'').replace(/^#{1,6} /gm,'').replace(/^> ?/gm,'').replace(/^\s*[-*] /gm,'').replace(/^\s*\d+\. /gm,'').replace(/\|/g,' · ').replace(/^[ ·\-:]+$/gm,'')}
+var ENT=[];
+function buildIndex(){
+  V.forEach(function(v){v.secs.forEach(function(s){
+    var eS={kind:'sec',sec:s,vol:v,id:s.sid,title:(s.kind==='chapter'?'Глава '+s.number+'. ':'')+s.title,blocks:[]};
+    if(s.text_md){var p=plain(s.text_md);eS.blocks.push({tab:-1,tabTitle:'',text:p,n:norm(p)})}
+    eS.blocks.push({tab:-2,tabTitle:'',text:eS.title,n:norm(eS.title)});
+    ENT.push(eS);
+    s.works.forEach(function(w){
+      var e={kind:'work',w:w,vol:v,id:w.id,title:w.title,blocks:[]};
+      e.blocks.push({tab:-2,tabTitle:'',text:w.title,n:norm(w.title)});
+      w.sections.forEach(function(t,ti){var p=plain(t.text_md);e.blocks.push({tab:ti,tabTitle:w.tabs[ti],text:p,n:norm(p)})});
+      ENT.push(e)})})});
+}
+function tokens(q){
+  return norm(q).split(/\s+/).map(function(t){return t.replace(/[^\p{L}\p{N}_%]/gu,'')}).filter(Boolean).map(function(t){
+    var n=t.length;if(/^[а-я]+$/.test(t)){return n>=9?t.slice(0,n-3):n>=6?t.slice(0,n-2):n>=4?t.slice(0,n-1):t}
+    return t});
+}
+function isW(c){return /[\p{L}\p{N}_]/u.test(c)}
+function countIn(n,stem){var c=0,f=-1,i=-1;while((i=n.indexOf(stem,i+1))>=0){if(i===0||!isW(n[i-1])){c++;if(f<0)f=i}}return {c:c,f:f}}
+function hlRegex(toks){
+  if(!toks||!toks.length)return null;
+  var parts=toks.map(function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/е/g,'[её]')});
+  return new RegExp('(?<![\\p{L}\\p{N}_])(?:'+parts.join('|')+')[\\p{L}\\p{N}_%]*','giu');
+}
+function hlHtml(text,re){
+  if(!re)return esc(text);var out='',last=0,m;re.lastIndex=0;
+  while((m=re.exec(text))){if(!m[0]){re.lastIndex++;continue}out+=esc(text.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>';last=m.index+m[0].length}
+  return out+esc(text.slice(last));
+}
+function snippet(b,toks,re){
+  var pos=-1;for(var i=0;i<toks.length;i++){var r=countIn(b.n,toks[i]);if(r.f>=0&&(pos<0||r.f<pos))pos=r.f}
+  if(pos<0)return '';
+  var a=Math.max(0,pos-80),z=Math.min(b.text.length,pos+150);
+  if(a>0){var sp=b.text.indexOf(' ',a);if(sp>=0&&sp<pos)a=sp+1}
+  if(z<b.text.length){var sp2=b.text.lastIndexOf(' ',z);if(sp2>pos)z=sp2}
+  var s=b.text.slice(a,z).replace(/\s+/g,' ');
+  return (a>0?'… ':'')+hlHtml(s,re)+(z<b.text.length?' …':'');
+}
+function runSearch(){
+  var toks=tokens(S.q),res=[];
+  if(!toks.length)return {res:res,toks:toks};
+  ENT.forEach(function(e){
+    var seen=toks.map(function(){return 0}),score=0,per=[];
+    e.blocks.forEach(function(b){var d=0,hits=0;
+      toks.forEach(function(t,ti){var r=countIn(b.n,t);if(r.c){seen[ti]+=r.c;d++;hits+=r.c}});
+      if(d){score+=hits*(b.tab===-2?6:1);per.push({b:b,d:d,hits:hits})}});
+    if(seen.every(function(x){return x>0}))res.push({e:e,score:score,per:per});
+  });
+  var re=hlRegex(toks);
+  res.forEach(function(r){
+    r.per.sort(function(a,b){return b.d-a.d||b.hits-a.hits});r.sn=[];
+    for(var i=0;i<r.per.length&&r.sn.length<2;i++){var p=r.per[i];if(p.b.tab===-2)continue;var s=snippet(p.b,toks,re);if(s)r.sn.push({tab:p.b.tab,tabTitle:p.b.tabTitle,html:s})}
+    r.titleHtml=hlHtml(r.e.title,re)});
+  res.sort(function(a,b){return b.score-a.score});
+  return {res:res,toks:toks};
+}
+
+/* ---------- маршруты ---------- */
+function workHref(w,ti){return '#'+w.id+(ti!=null&&ti>=0?'/'+w.slugs[ti]:'')}
+function parseHash(){var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){h=location.hash.slice(1)}return h}
+function route(h){
+  if(!h)return {t:'home'};
+  if(h==='about')return {t:'about'};
+  var m=/^(IV|V|III|II|I)(?:-(s\d+|\d+(?:\.\d+)?))?(?:[\/~](.+))?$/.exec(h);
+  if(!m)return {t:'home'};
+  var v=VID[m[1]];if(!m[2])return {t:'vol',v:v};
+  if(/^s\d+$/.test(m[2])){var s=SEC[m[1]+'-'+m[2]];return s?{t:'sec',s:s,v:v}:{t:'vol',v:v}}
+  if(m[2].indexOf('.')>=0){var w=WID[m[1]+'-'+m[2]];if(!w)return {t:'vol',v:v};
+    var ti=0,tab=m[3];if(tab){var tn=norm(tab),idx=w.slugs.indexOf(tn);if(idx<0&&/^\d+$/.test(tn))idx=+tn-1;if(idx<0)idx=w.slugs.findIndex(function(s){return s.indexOf(tn)===0});if(idx>=0&&idx<w.tabs.length)ti=idx}
+    return {t:'work',w:w,v:v,ti:ti,hasTab:!!tab}}
+  var c=SEC[m[1]+'-'+m[2]];return c?{t:'sec',s:c,v:v}:{t:'vol',v:v};
+}
+function nav(h){
+  if(parseHash()===h){render();return}
+  try{location.hash=h}catch(e){}
+  setTimeout(function(){if(shownHash!==h)render(h)},60);
+}
+
+/* ---------- виды ---------- */
+var shownHash=null,started=false,prevVol=null,prevWork=null,view=$('#view');
+function volName(v){return 'Том '+v.id+'. '+v.title}
+function typeLabel(w){return w.type==='art'?'Творческая работа':'Лабораторная работа'}
+function crumbs(list){return '<div class="crumbs">'+list.map(function(c,i){return (i?'<span class="s">/</span>':'')+(c.h!=null?'<a href="'+c.h+'">'+esc(c.t)+'</a>':'<span>'+esc(c.t)+'</span>')}).join('')+'</div>'}
+function chipK(k){return '<span class="chip k" data-key="'+esc(k)+'">'+esc(k)+'</span>'}
+function facetsHtml(w){
+  var f=w.f,h='';
+  function row(label,inner){return inner?'<div class="fl">'+label+'</div><div class="chips">'+inner+'</div>':''}
+  var chs=CH_ORDER.filter(function(c){return f.channels.indexOf(c)>=0}).map(function(c){return '<span class="chip">'+esc(c)+'</span>'})
+    .concat(CH_ORDER.filter(function(c){return (f.channelsOpt||[]).indexOf(c)>=0}).map(function(c){return '<span class="chip opt" title="записывается по желанию, в основной анализ не входит">'+esc(c)+' · по желанию</span>'}));
+  h+=row('Показатели',f.metrics.map(chipK).join(''));
+  h+=row('Ответ участника',f.response.map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join(''));
+  h+=row('Предъявление',f.presentation.map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join(''));
+  h+=row('Каналы',chs.join(''));
+  var fl=[];if(f.star)fl.push('<span class="chip">★ есть задание со звёздочкой</span>');if(f.clustering)fl.push('<span class="chip">⊞ есть разбиение на группы</span>');
+  h+=row('Приёмы',fl.join(''));
+  return '<div class="facets">'+h+'</div>';
+}
+function miniChips(w){
+  var f=w.f,a=[];
+  f.metrics.slice(0,5).forEach(function(k){a.push('<span class="chip k" data-key="'+esc(k)+'">'+esc(k)+'</span>')});
+  if(f.metrics.length>5)a.push('<span class="chip">+'+(f.metrics.length-5)+'</span>');
+  f.channels.filter(function(c){return c!=='движения глаз'}).forEach(function(x){a.push('<span class="chip">'+esc(x)+'</span>')});
+  return a.length?'<div class="chips">'+a.join('')+'</div>':'';
+}
+function workCard(w){
+  return '<a class="wcard" href="'+workHref(w)+'"><div class="id">'+w.id+' · '+typeLabel(w).toLowerCase()+'</div><h3>'+esc(w.title)+'</h3>'+
+    (w.f.response.length||w.f.presentation.length?'<div class="muted" style="font-size:13px">'+esc(w.f.presentation.concat(w.f.response).join(' · '))+'</div>':'')+miniChips(w)+'</a>';
+}
+
+function resultsHtml(){
+  if(!S.q.trim())return '';
+  var r=runSearch(),res=r.res;
+  var nW=res.filter(function(x){return x.e.kind==='work'}).length,nS=res.length-nW;
+  var h='<div class="res-count">'+(res.length?'Найдено: '+nW+' '+plural(nW,'работа','работы','работ')+(nS?' и '+nS+' '+plural(nS,'раздел','раздела','разделов'):''):'Ничего не найдено')+'</div>';
+  if(!res.length)return h+'<div class="empty">Попробуйте начало слова или меньше слов.</div>';
+  V.forEach(function(v){
+    var list=res.filter(function(x){return x.e.vol===v});if(!list.length)return;
+    var lim=S.limit&&S.limit[v.id]||40;
+    h+='<div style="--vc:var(--c-'+v.id+');--vi:var(--ink-'+v.id+')"><div class="res-vol">Том '+v.id+'. '+esc(v.title)+' <span class="muted" style="font:500 13px var(--sans)">'+list.length+'</span></div>';
+    list.slice(0,lim).forEach(function(x){
+      var e=x.e,href='#'+e.id;
+      var meta=e.kind==='work'?'<span style="font-family:var(--mono)">'+e.id+'</span><span>'+(e.w.type==='art'?'творческая':'лабораторная')+'</span><span>гл. '+e.w.sec.number+' · '+esc(e.w.sec.title)+'</span>':
+        '<span>'+(e.sec.kind==='chapter'?'вступление и обзор главы':e.sec.kind==='appendix'?'приложение':e.sec.kind==='front'?'начало тома':'конец тома')+'</span>';
+      h+='<div class="hit"><a class="t" data-hl="1" href="'+href+'">'+x.titleHtml+'</a><div class="meta">'+meta+'</div>';
+      x.sn.forEach(function(sn){
+        var hh=e.kind==='work'&&sn.tab>=0?workHref(e.w,sn.tab):href;
+        h+='<a class="snip" data-hl="1" href="'+hh+'">'+(sn.tabTitle?'<span class="tb">'+esc(sn.tabTitle)+'</span>':'')+sn.html+'</a>'});
+      h+='</div>'});
+    if(list.length>lim)h+='<div class="cont"><button class="btn" data-act="more" data-v="'+v.id+'">Показать ещё '+Math.min(40,list.length-lim)+'</button></div>';
+    h+='</div>';
+  });
+  return h;
+}
+function imageSlot(cls,label,ratio){return '<div class="image-slot '+(cls||'')+'" style="--slot-ratio:'+ratio.replace(':',' / ')+'" aria-label="Место для изображения"><span class="slot-mark">IMAGE / '+esc(ratio)+'</span><span class="slot-label">'+esc(label)+'</span><span class="slot-size">Изображение будет добавлено позже</span></div>'}
+function homeView(){
+  var h='<section class="institute-hero"><div class="hero-copy"><div class="kicker">Научный институт · архив пяти томов</div><h2 class="hero-title">Институт<br><em>восприятия</em></h2><p class="hero-note">Пять лабораторий. Пять практикумов. Исследование начинается с входа.</p><div class="hero-meta">АРХИВ ОТКРЫТ <span>／</span> 5 ЛАБОРАТОРИЙ</div></div>'+imageSlot('hero-image','Главный холл института','16:9')+'<div class="hero-caption">ВХОДНОЙ ХОЛЛ / КОРПУС 01</div></section>';
+  h+='<section class="lab-section"><div class="section-intro"><div class="kicker">План института</div><h2 class="section-title">Лаборатории</h2><p>Выберите лабораторию, чтобы открыть соответствующий том.</p></div><div class="lab-grid">'+V.map(function(v){
+    var names=['Айтрекинг: лабораторный практикум по когнитивной психологии','Айтрекинг: лабораторный практикум по психологии среды','Айтрекинг: лабораторный практикум по визуальной культуре','Айтрекинг: лабораторный практикум по социальной психологии','Айтрекинг: арт-практикум'];
+    var labels=['Экспериментальная лаборатория','Лаборатория среды','Кабинет визуальных исследований','Комната групповых исследований','Медиалаборатория'];
+    return '<a class="lab-card" data-v="'+v.id+'" href="#'+v.id+'"><div class="lab-image">'+imageSlot('','Лаборатория '+(v.idx+1),'4:3')+'</div><div class="lab-info"><div class="lab-index">ЛАБОРАТОРИЯ 0'+(v.idx+1)+' <span>КОМНАТА '+(101+v.idx)+'</span></div><h3>'+esc(names[v.idx])+'</h3><div class="lab-foot"><span>'+esc(labels[v.idx])+'</span><span class="lab-arrow">↗</span></div></div></a>'}).join('')+'</div></section>';
+  if(S.last&&WID[S.last.split('/')[0]]){var lw=WID[S.last.split('/')[0]];h+='<div class="cont"><span class="muted">Последняя открытая работа:</span><a class="btn" href="#'+esc(S.last)+'">'+lw.id+' · '+esc(lw.title)+'</a></div>'}
+  h+='<section class="search-section"><h2 class="h">Поиск по архиву</h2><div class="panel"><div class="sbox"><input type="search" id="bq" placeholder="Слово или начало слова по всем томам" value="'+esc(S.q)+'" autocomplete="off" aria-label="Поиск по всем томам"><kbd>/</kbd></div><div class="shint">Ищет по полному тексту всех томов. Достаточно начала слова: «моргани» найдёт «моргания» и «морганий».</div></div><div id="results">'+resultsHtml()+'</div></section>';
+  return h;
+}
+function refreshResults(){var r=$('#results');if(r)r.innerHTML=resultsHtml()}
+
+function volView(v){
+  var labTitles=['Айтрекинг: лабораторный практикум по когнитивной психологии','Айтрекинг: лабораторный практикум по психологии среды','Айтрекинг: лабораторный практикум по визуальной культуре','Айтрекинг: лабораторный практикум по социальной психологии','Айтрекинг: арт-практикум'];
+  var h=crumbs([{t:'Институт',h:'#'},{t:'Лаборатория 0'+(v.idx+1)}])+'<section class="volume-hero">'+imageSlot('volume-image','Лаборатория 0'+(v.idx+1)+' / интерьер','16:9')+'<div class="volume-heading"><div class="kicker">Лаборатория 0'+(v.idx+1)+' · Том '+v.id+'</div><h1 class="ptitle">'+esc(labTitles[v.idx])+'</h1><div class="muted">'+v.chapters+' '+plural(v.chapters,'глава','главы','глав')+' · '+v.works+' '+plural(v.works,'работа','работы','работ')+'</div></div></section>';
+  var fronts=v.secs.filter(function(s){return s.kind==='front'}),tail=v.secs.filter(function(s){return s.kind==='back'||s.kind==='appendix'}),chs=v.secs.filter(function(s){return s.kind==='chapter'});
+  h+='<h2 class="h">Начало тома</h2><div class="plain">'+fronts.map(function(s){return '<a class="row" href="#'+s.sid+'"><span class="cn">·</span>'+esc(s.title)+'</a>'}).join('')+'</div>';
+  h+='<h2 class="h">Главы и работы</h2><div class="cont" style="margin:0 0 6px"><button class="btn sm" data-act="expand">Развернуть все</button><button class="btn sm" data-act="collapse">Свернуть</button></div><div class="tree">';
+  var lastPart=null;
+  chs.forEach(function(s){
+    if(s.part&&s.part!==lastPart){lastPart=s.part;h+='<div class="part"><h3>'+esc(s.part)+'</h3>'+(s.part_subtitle?'<p>'+esc(s.part_subtitle)+'</p>':'')+'</div>'}
+    h+='<details><summary><span class="cn">'+s.number+'</span><span>'+esc(s.title)+'</span></summary><ul><li><span class="wn">·</span><a href="#'+s.sid+'">Вступление и обзор теорий главы</a></li>'+
+      s.works.map(function(w){return '<li><span class="wn">'+w.number+'</span><a href="'+workHref(w)+'">'+esc(w.title)+'</a></li>'}).join('')+'</ul></details>'});
+  h+='</div>';
+  if(tail.length)h+='<h2 class="h">Заключение и приложения</h2><div class="plain">'+tail.map(function(s){return '<a class="row" href="#'+s.sid+'"><span class="cn">·</span>'+esc(s.title)+'</a>'}).join('')+'</div>';
+  return h;
+}
+function proseHtml(k,md){return '<div class="prose" data-prose>'+rendered(k,md)+'</div>'}
+function secNav(s){
+  var a=s.vol.secs,i=a.indexOf(s),p=a[i-1],n=a[i+1];
+  return '<div class="nb">'+(p?'<a href="#'+p.sid+'"><small>← раньше</small><span class="t">'+esc(p.title)+'</span></a>':'<span></span>')+(n?'<a class="nx" href="#'+n.sid+'"><small>дальше →</small><span class="t">'+esc(n.title)+'</span></a>':'')+'</div>';
+}
+function secView(s){
+  var v=s.vol,ch=s.kind==='chapter';
+  var h=crumbs([{t:'Серия',h:'#'},{t:volName(v),h:'#'+v.id},{t:ch?'Глава '+s.number:s.title}]);
+  h+='<div class="kicker">'+(ch&&s.part?esc(s.part):ch?'Глава '+s.number:s.kind==='appendix'?'Приложение':'Том '+v.id)+'</div>';
+  h+='<h1 class="ptitle">'+(ch?'Глава '+s.number+'. ':'')+esc(s.title)+'</h1>';
+  if(ch&&s.part_subtitle)h+='<div class="muted">'+esc(s.part_subtitle)+'</div>';
+  h+=proseHtml('s:'+s.sid,s.text_md);
+  if(s.works.length)h+='<h2 class="h">Работы главы</h2><div class="wcards">'+s.works.map(workCard).join('')+'</div>';
+  return h+secNav(s);
+}
+function workView(w,ti){
+  var v=w.vol,c=w.sec;
+  var p=W[w.gi-1],n=W[w.gi+1];
+  var keep=function(x){var i=x.slugs.indexOf(w.slugs[ti]);return (!S.stack&&i>=0)?workHref(x,i):workHref(x)};
+  var h=crumbs([{t:'Серия',h:'#'},{t:volName(v),h:'#'+v.id},{t:'Глава '+c.number+'. '+c.title,h:'#'+c.sid},{t:'Работа '+w.number}])+
+    '<div class="kicker">'+typeLabel(w)+' '+w.number+'</div><h1 class="ptitle">'+esc(w.title)+'</h1>'+facetsHtml(w);
+  h+='<div class="wtools">'+(p?'<a class="btn sm" href="'+keep(p)+'" rel="prev" title="Предыдущая работа ( ← )">← '+p.id+'</a>':'')+(n?'<a class="btn sm" href="'+keep(n)+'" rel="next" title="Следующая работа ( → )">'+n.id+' →</a>':'')+
+    '<button class="btn sm" data-act="copylink">Копировать ссылку</button><span class="muted" id="cpMsg" style="font-size:12px"></span></div>';
+  if(S.hl&&S.hl.length)h+='<div class="hlbar">Подсвечено: <b>'+esc(S.hlQ||'')+'</b> <button class="btn sm" data-act="hloff">Снять подсветку</button></div>';
+  h+='<div class="wlayout"><aside class="side"><nav class="tabs" role="tablist" aria-label="Разделы работы">'+w.tabs.map(function(t,i){
+    return '<a role="tab" href="'+workHref(w,i)+'" aria-selected="'+(!S.stack&&i===ti)+'"><span class="n">'+(i<9?'0':'')+(i+1)+'</span><span>'+esc(t)+'</span></a>'}).join('')+'</nav>'+
+    '<button class="btn" data-act="stack" aria-pressed="'+S.stack+'">'+(S.stack?'Показать по разделам':'Показать всё одной лентой')+'</button></aside><div class="wbody">';
+  if(!S.stack)h+=proseHtml('w:'+w.id+':'+ti,w.sections[ti].text_md);
+  else h+=w.tabs.map(function(t,i){return '<h2 class="stack-h" id="t-'+i+'">'+esc(t)+'</h2>'+proseHtml('w:'+w.id+':'+i,w.sections[i].text_md)}).join('');
+  h+='</div></div><div class="nb">'+(p?'<a href="'+keep(p)+'" rel="prev"><small>← предыдущая работа</small><span class="t">'+p.id+' · '+esc(p.title)+'</span></a>':'<span></span>')+
+    (n?'<a class="nx" href="'+keep(n)+'" rel="next"><small>следующая работа →</small><span class="t">'+n.id+' · '+esc(n.title)+'</span></a>':'')+'</div>';
+  return h;
+}
+function aboutView(){
+  return crumbs([{t:'Серия',h:'#'},{t:'О справочнике'}])+'<div class="kicker">Справка</div><h1 class="ptitle">О справочнике</h1><div class="about-empty">Раздел пока пуст.</div>';
+}
+
+/* ---------- отрисовка ---------- */
+function updNav(r){
+  document.querySelectorAll('.nav a.nl').forEach(function(a){a.removeAttribute('aria-current')});
+  var key=r.t==='home'?'home':r.t==='about'?'about':null;
+  if(key){var a=$('.nav a[data-n="'+key+'"]');if(a)a.setAttribute('aria-current','page')}
+  document.body.classList.toggle('is-home',r.t==='home');
+}
+function updOsd(r){
+  var v=r.v||null,t='CH 00 · СЕРИЯ';
+  if(r.t==='about')t='INFO';
+  if(v){t='CH 0'+(v.idx+1)+' · ТОМ '+v.id;if(r.t==='work')t+=' · '+r.w.number;else if(r.t==='sec'&&r.s.kind==='chapter')t+=' · ГЛ. '+r.s.number}
+  $('#osdt').textContent=t;
+}
+function applyHl(root){
+  if(!S.hl||!S.hl.length)return null;var re=hlRegex(S.hl);if(!re)return null;
+  var first=null;
+  root.querySelectorAll('[data-prose],.ptitle').forEach(function(sc){
+    var walker=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT),nodes=[],n;
+    while((n=walker.nextNode()))nodes.push(n);
+    nodes.forEach(function(tn){
+      var t=tn.nodeValue;re.lastIndex=0;if(!re.test(t))return;re.lastIndex=0;
+      var frag=document.createDocumentFragment(),last=0,m;
+      while((m=re.exec(t))){if(!m[0]){re.lastIndex++;continue}
+        if(m.index>last)frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+        var mk=document.createElement('mark');mk.textContent=m[0];frag.appendChild(mk);if(!first)first=mk;last=m.index+m[0].length}
+      if(last<t.length)frag.appendChild(document.createTextNode(t.slice(last)));
+      tn.parentNode.replaceChild(frag,tn)})});
+  return first;
+}
+function render(forced){
+  var h=forced!=null?forced:parseHash();shownHash=h;
+  var r=route(h);
+  if(S.hlNext){S.hl=S.hlNext.toks;S.hlQ=S.hlNext.q;S.hlNext=null}
+  else if(!(r.t==='work'&&prevWork===(r.w&&r.w.id))&&!(r.t==='sec'&&prevWork===r.s.sid))S.hl=null;
+  var vol=r.v||null;
+  if(vol)document.body.setAttribute('data-vol',vol.id);else document.body.removeAttribute('data-vol');
+  document.title=(r.t==='home'?'Справочник видеоокулографии':(r.t==='work'?r.w.id+' · '+r.w.title:r.t==='sec'?r.s.title:r.t==='vol'?volName(vol):'О справочнике')+' — Справочник видеоокулографии');
+  var sameWork=r.t==='work'&&prevWork===r.w.id;
+  var html='';
+  if(r.t==='home')html=homeView();else if(r.t==='vol')html=volView(r.v);else if(r.t==='sec')html=secView(r.s);
+  else if(r.t==='work')html=workView(r.w,r.ti);else if(r.t==='about')html=aboutView();
+  view.innerHTML=html;
+  prevWork=r.t==='work'?r.w.id:r.t==='sec'?r.s.sid:null;
+  updNav(r);updOsd(r);
+  prevVol=vol?vol.id:null;started=true;
+  var first=applyHl(view);
+  if(r.t==='work'){S.last=h;saveState()}
+  if(first){first.scrollIntoView({block:'center'})}
+  else if(r.t==='work'&&S.stack&&r.hasTab){var el=$('#t-'+r.ti);if(el)el.scrollIntoView()}
+  else if(sameWork){var wb=$('.wlayout');if(wb){var top=wb.getBoundingClientRect().top;if(top<0||top>200)window.scrollTo(0,Math.max(0,window.scrollY+top-80))}}
+  else window.scrollTo(0,0);
+}
+
+/* ---------- события ---------- */
+document.addEventListener('click',function(ev){
+  var el=ev.target.closest('[data-act],a[data-hl]');if(!el)return;
+  if(el.matches('a[data-hl]')){
+    var toks=tokens(S.q);S.hlNext=toks.length?{toks:toks,q:S.q}:null;
+    ev.preventDefault();nav(el.getAttribute('href').slice(1));return}
+  var a=el.dataset.act,v=el.dataset.v;
+  if(a==='more'){S.limit=S.limit||{};S.limit[v]=(S.limit[v]||40)+40;refreshResults()}
+  else if(a==='expand'||a==='collapse')document.querySelectorAll('.tree details').forEach(function(d){d.open=a==='expand'});
+  else if(a==='stack'){S.stack=!S.stack;saveState();render(shownHash)}
+  else if(a==='hloff'){S.hl=null;render(shownHash)}
+  else if(a==='copylink'){var url=location.href.split('#')[0]+'#'+shownHash;var msg=$('#cpMsg');
+    var done=function(ok){if(msg)msg.textContent=ok?'Ссылка скопирована':'Ссылка: '+url};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){done(true)},function(){done(false)});else done(false)}
+});
+var tmr=null;
+function onQuery(val,src){
+  S.q=val;S.limit=null;saveState();
+  var hq=$('#hq'),bq=$('#bq');if(src!=='h'&&hq)hq.value=val;if(src!=='b'&&bq)bq.value=val;
+  clearTimeout(tmr);tmr=setTimeout(function(){if(route(shownHash).t!=='home')nav('');else refreshResults()},130);
+}
+document.addEventListener('input',function(ev){var t=ev.target;if(t.id==='hq')onQuery(t.value,'h');else if(t.id==='bq')onQuery(t.value,'b')});
+document.addEventListener('keydown',function(ev){
+  var t=ev.target,tag=t.tagName;
+  if(ev.key==='Escape'){if(tag==='INPUT')t.blur();return}
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||t.isContentEditable)return;
+  if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  if(ev.key==='/'){ev.preventDefault();var target=document.body.classList.contains('is-home')?$('#bq'):$('#hq');if(target){target.focus();target.select()}return}
+  if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){var r=route(shownHash);if(r.t!=='work')return;
+    var x=W[r.w.gi+(ev.key==='ArrowLeft'?-1:1)];if(!x)return;ev.preventDefault();
+    var i=x.slugs.indexOf(r.w.slugs[r.ti]);nav((!S.stack&&i>=0)?workHref(x,i).slice(1):x.id)}
+});
+/* подсказка над ключами показателей */
+var tip=$('#tip');
+document.addEventListener('mouseover',function(ev){
+  var a=ev.target.closest('[data-key]');if(!a)return;
+  var nm=NAME[a.dataset.key];if(!nm){tip.hidden=true;return}
+  tip.textContent=nm;tip.hidden=false;
+  var r=a.getBoundingClientRect(),tw=tip.offsetWidth;
+  tip.style.left=Math.max(8,Math.min(innerWidth-tw-8,r.left))+'px';tip.style.top=(r.bottom+6+tip.offsetHeight>innerHeight?r.top-tip.offsetHeight-6:r.bottom+6)+'px';
+});
+document.addEventListener('mouseout',function(ev){if(ev.target.closest&&ev.target.closest('[data-key]'))tip.hidden=true});
+window.addEventListener('scroll',function(){tip.hidden=true},{passive:true});
+
+/* ---------- тема и размер текста ---------- */
+var pref=store.get('vo-ref-ui')||{};
+var mq=window.matchMedia('(prefers-color-scheme: dark)');
+function curTheme(){return pref.theme||(mq.matches?'dark':'light')}
+function applyUi(){
+  var root=document.documentElement;
+  if(pref.theme)root.setAttribute('data-theme',pref.theme);else root.removeAttribute('data-theme');
+  var fs=pref.fs||18;root.style.setProperty('--fs',fs+'px');
+  $('#thBtn').textContent=curTheme()==='dark'?'Светлая тема':'Тёмная тема';
+}
+$('#thBtn').addEventListener('click',function(){pref.theme=curTheme()==='dark'?'light':'dark';store.set('vo-ref-ui',pref);applyUi()});
+function fz(d){pref.fs=Math.max(15,Math.min(24,(pref.fs||18)+d));store.set('vo-ref-ui',pref);applyUi()}
+$('#fzDn').addEventListener('click',function(){fz(-1)});$('#fzUp').addEventListener('click',function(){fz(1)});
+if(mq.addEventListener)mq.addEventListener('change',applyUi);
+applyUi();
+
+/* ---------- запуск ---------- */
+buildIndex();
+$('#hq').value=S.q;
+window.addEventListener('hashchange',function(){render()});
+render();
+window.__ref={W:W,V:V,S:S,runSearch:runSearch,route:route,render:render,nav:nav,NAME:NAME};
+})();
+</script>

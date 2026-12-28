@@ -1,0 +1,2791 @@
+{
+"I-1.1": {
+"metrics": [
+"view_p",
+"area_p",
+"before_first_fix_t",
+"view_order"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"фиксированное время",
+"разные задачи на одной сцене"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-1.2": {
+"metrics": [
+"fix_n",
+"sacc_l",
+"view_p"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-1.3": {
+"metrics": [
+"view_p",
+"area_p",
+"visit_n",
+"before_first_fix_t"
+],
+"response": [
+"шкала"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-2.1": {
+"metrics": [
+"fix_n",
+"before_first_fix_t",
+"view_p",
+"click_n"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"свободная длительность",
+"сетка"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-2.2": {
+"metrics": [
+"TRANSITIONS",
+"visit_n",
+"before_first_fix_t"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"два изображения",
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-2.3": {
+"metrics": [
+"TRANSITIONS",
+"GTE_norm",
+"SGE_norm",
+"n_transitions",
+"n_aoi_active",
+"return_n",
+"sacc_l"
+],
+"response": [
+"последовательность щелчков"
+],
+"presentation": [
+"свободная длительность",
+"сетка"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-3.1": {
+"metrics": [
+"view_p",
+"area_p",
+"before_first_fix_t",
+"subject_p"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"фазовое"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-3.2": {
+"metrics": [
+"PDR_amplitude_mm",
+"BaseMean_mm",
+"BaseSd_mm",
+"PeakLatency_s",
+"fix_n",
+"scanpath_l"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"фазовое"
+],
+"channels": [
+"движения глаз",
+"диаметр зрачка"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-3.3": {
+"metrics": [
+"view_order",
+"visit_n",
+"before_first_fix_t"
+],
+"response": [
+"последовательность щелчков"
+],
+"presentation": [
+"фазовое"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-4.1": {
+"metrics": [
+"view_order",
+"TRANSITIONS",
+"view_p",
+"return_n"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"свободная длительность",
+"сетка"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-4.2": {
+"metrics": [
+"view_p",
+"area_p",
+"return_n",
+"view_order",
+"click_n"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-4.3": {
+"metrics": [
+"view_p",
+"click_n",
+"visit_n",
+"view_order"
+],
+"response": [
+"множественный выбор"
+],
+"presentation": [
+"фазовое",
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-5.1": {
+"metrics": [
+"TRANSITIONS",
+"visit_n",
+"fix_d",
+"fix_t_cv",
+"fix_n"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"свободная длительность",
+"два изображения"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-5.2": {
+"metrics": [
+"view_p",
+"view_order",
+"return_n",
+"TRANSITIONS",
+"fix_d"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"свободная длительность",
+"сетка"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-5.3": {
+"metrics": [
+"fix_n",
+"view_p"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-6.1": {
+"metrics": [
+"fix_n",
+"fix_d",
+"view_p",
+"area_p"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-6.2": {
+"metrics": [
+"TRANSITIONS",
+"visit_n",
+"view_p",
+"before_first_fix_t",
+"area_p"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"свободная длительность",
+"два изображения"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-6.3": {
+"metrics": [
+"view_t",
+"return_n"
+],
+"response": [
+"последовательность щелчков"
+],
+"presentation": [
+"свободная длительность",
+"сетка"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": true,
+"exports": []
+},
+"I-7.1": {
+"metrics": [
+"view_p",
+"visit_n"
+],
+"response": [
+"парные сравнения"
+],
+"presentation": [
+"два изображения",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-7.2": {
+"metrics": [
+"TRANSITIONS",
+"view_p",
+"visit_n"
+],
+"response": [
+"щелчок по элементу",
+"ранжирование"
+],
+"presentation": [
+"свободная длительность",
+"сетка"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-7.3": {
+"metrics": [
+"click_n",
+"view_p",
+"return_n",
+"before_first_fix_t"
+],
+"response": [
+"вынужденный выбор",
+"шкала"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"КГР"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-8.1": {
+"metrics": [
+"sacc_regr_p",
+"sacc_regr_n",
+"sacc_prog_p",
+"fix_d",
+"fix_first_t"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-8.2": {
+"metrics": [
+"fix_first_t",
+"fix_d",
+"visit_n",
+"sacc_regr_p"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-8.3": {
+"metrics": [
+"fix_n",
+"sacc_l",
+"sacc_regr_p",
+"click_n"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"фазовое",
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-9.1": {
+"metrics": [
+"view_p",
+"before_first_fix_t",
+"sacc_regr_p"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"фазовое"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-9.2": {
+"metrics": [
+"view_p",
+"before_first_fix_t"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"фазовое"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-9.3": {
+"metrics": [
+"fix_d",
+"fix_first_t",
+"sacc_regr_p"
+],
+"response": [
+"семантический дифференциал"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-10.1": {
+"metrics": [
+"view_p",
+"visit_n",
+"return_n",
+"before_first_fix_t",
+"view_order",
+"area_p"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-10.2": {
+"metrics": [
+"return_n",
+"view_p",
+"PDR_amplitude_mm",
+"BaseMean_mm",
+"click_n"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз",
+"диаметр зрачка"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-10.3": {
+"metrics": [
+"visit_n",
+"fix_n",
+"before_first_fix_t"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-11.1": {
+"metrics": [
+"view_p",
+"visit_n",
+"BlinkRate_perMin"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"фазовое",
+"блочное"
+],
+"channels": [
+"движения глаз",
+"моргания"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-11.2": {
+"metrics": [
+"fix_n",
+"return_n",
+"sacc_l"
+],
+"response": [
+"последовательность щелчков"
+],
+"presentation": [
+"свободная длительность",
+"сетка"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-11.3": {
+"metrics": [
+"view_p",
+"before_first_fix_n"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"фазовое"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-12.1": {
+"metrics": [
+"view_p",
+"area_p",
+"view_t",
+"visit_n"
+],
+"response": [
+"распределение баллов"
+],
+"presentation": [
+"фазовое",
+"повторное"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-12.2": {
+"metrics": [
+"fix_d",
+"fix_n",
+"return_n"
+],
+"response": [
+"вынужденный выбор",
+"шкала уверенности"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-12.3": {
+"metrics": [
+"view_p",
+"return_n",
+"before_first_fix_t"
+],
+"response": [
+"повторная шкала"
+],
+"presentation": [
+"повторное"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"КГР"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-13.1": {
+"metrics": [
+"view_p",
+"before_first_fix_t",
+"view_order",
+"return_n",
+"click_n"
+],
+"response": [
+"множественный выбор"
+],
+"presentation": [
+"фазовое",
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"I-13.2": {
+"metrics": [
+"view_p"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"I-13.3": {
+"metrics": [
+"view_p",
+"area_p",
+"view_order"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"фазовое"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"II-1.1": {
+"metrics": [
+"view_p",
+"before_first_fix_t",
+"area_p",
+"return_n"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": [
+"aoi_metrics.csv"
+]
+},
+"II-1.2": {
+"metrics": [
+"fix_d",
+"sacc_l",
+"view_p"
+],
+"response": [
+"парные сравнения"
+],
+"presentation": [
+"два изображения"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": [
+"fixations_saccades.csv"
+]
+},
+"II-1.3": {
+"metrics": [
+"TRANSITIONS",
+"return_n",
+"visit_n",
+"area_p",
+"click_n"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"II-2.1": {
+"metrics": [
+"fix_n",
+"scanpath_l",
+"fix_d",
+"sacc_l"
+],
+"response": [
+"шкала"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"II-2.2": {
+"metrics": [],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": true,
+"exports": []
+},
+"II-2.3": {
+"metrics": [
+"view_p",
+"area_p",
+"before_first_fix_t",
+"return_n"
+],
+"response": [
+"семантический дифференциал"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"II-3.1": {
+"metrics": [
+"view_p",
+"before_first_fix_t",
+"area_p"
+],
+"response": [
+"ранжирование"
+],
+"presentation": [
+"сетка",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"II-3.2": {
+"metrics": [
+"fix_n",
+"scanpath_l"
+],
+"response": [
+"устный ответ",
+"вынужденный выбор",
+"время реакции"
+],
+"presentation": [
+"повторное"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"II-3.3": {
+"metrics": [
+"PDR_ratio",
+"AUC_mm_s",
+"PeakLatency_s",
+"BaseMean_mm",
+"BlinkCount"
+],
+"response": [
+"шкала"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"диаметр зрачка",
+"моргания"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"II-4.1": {
+"metrics": [
+"before_first_fix_t",
+"before_first_fix_n",
+"BlinkRate_perMin",
+"PERCLOS_%"
+],
+"response": [
+"шкала",
+"повторная шкала"
+],
+"presentation": [
+"свободная длительность",
+"блочное"
+],
+"channels": [
+"движения глаз",
+"моргания"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"II-4.2": {
+"metrics": [
+"HalfRecovery_s",
+"AUC_mm_s",
+"RiseTime_s",
+"BaseMean_mm",
+"BaseSd_mm"
+],
+"response": [
+"шкала",
+"повторная шкала"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"диаметр зрачка"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"II-4.3": {
+"metrics": [
+"fix_d",
+"sacc_l"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": true,
+"exports": []
+},
+"II-5.1": {
+"metrics": [
+"PDR_ratio"
+],
+"response": [
+"шкала"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"диаметр зрачка"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"II-5.2": {
+"metrics": [
+"sacc_l",
+"scanpath_l",
+"view_p",
+"click_n"
+],
+"response": [
+"щелчок по элементу",
+"шкала"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": [
+"fixations_saccades.csv"
+]
+},
+"II-5.3": {
+"metrics": [
+"fix_d",
+"sacc_l"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"II-6.1": {
+"metrics": [
+"view_p",
+"before_first_fix_t",
+"return_n"
+],
+"response": [
+"шкала",
+"повторная шкала"
+],
+"presentation": [
+"повторное",
+"видео"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"II-6.2": {
+"metrics": [
+"view_p",
+"view_order",
+"click_n",
+"fix_n"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"II-6.3": {
+"metrics": [
+"sacc_l",
+"fix_d"
+],
+"response": [
+"шкала",
+"шкала уверенности"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": [
+"fixations_saccades.csv"
+]
+},
+"II-7.1": {
+"metrics": [
+"before_first_fix_t",
+"return_n",
+"visit_n"
+],
+"response": [
+"парные сравнения"
+],
+"presentation": [
+"два изображения",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"II-7.2": {
+"metrics": [
+"view_p",
+"before_first_fix_t",
+"TRANSITIONS"
+],
+"response": [
+"вынужденный выбор",
+"устный ответ"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"II-7.3": {
+"metrics": [
+"GTE_norm",
+"SGE_norm",
+"n_transitions",
+"n_aoi_active",
+"view_p",
+"view_order"
+],
+"response": [
+"шкала"
+],
+"presentation": [
+"сетка",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"III-1.1": {
+"metrics": [
+"view_p",
+"fix_n",
+"visit_n",
+"area_p"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика",
+"КГР"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"III-1.2": {
+"metrics": [
+"TRANSITIONS",
+"view_order",
+"fix_d",
+"sacc_l",
+"area_p"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"разные задачи на одной сцене",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": true,
+"clustering": false,
+"exports": [
+"aoi_transition_p.csv"
+]
+},
+"III-2.1": {
+"metrics": [
+"before_first_fix_t",
+"return_n",
+"visit_n",
+"click_n",
+"area_p"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"III-2.2": {
+"metrics": [
+"fix_n",
+"fix_d",
+"sacc_l"
+],
+"response": [
+"шкала",
+"время реакции"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"III-3.1": {
+"metrics": [
+"view_p",
+"sacc_regr_p",
+"sacc_regr_n",
+"visit_n"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"III-3.2": {
+"metrics": [
+"view_order",
+"TRANSITIONS",
+"visit_n"
+],
+"response": [
+"ранжирование"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"III-4.1": {
+"metrics": [
+"scanpath_l",
+"fix_n",
+"fix_d",
+"sacc_l"
+],
+"response": [
+"без ответа",
+"парные сравнения"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"КГР"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"III-4.2": {
+"metrics": [
+"TRANSITIONS",
+"GTE_norm",
+"SGE_norm",
+"n_transitions",
+"n_aoi_active",
+"sacc_l",
+"fix_d"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"III-5.1": {
+"metrics": [
+"visit_n",
+"sacc_l",
+"fix_d",
+"fix_n",
+"view_p"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"III-5.2": {
+"metrics": [
+"view_p",
+"return_n",
+"subject_p",
+"view_order",
+"visit_n",
+"click_n"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"свободная длительность",
+"сетка"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"III-6.1": {
+"metrics": [
+"view_p",
+"visit_n",
+"fix_d",
+"fix_n"
+],
+"response": [
+"шкала"
+],
+"presentation": [
+"фиксированное время",
+"повторное"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"III-6.2": {
+"metrics": [
+"sacc_l",
+"view_p"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"блочное",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"III-7.1": {
+"metrics": [
+"view_p",
+"area_p",
+"visit_n",
+"subject_p"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"III-7.2": {
+"metrics": [
+"fix_n",
+"scanpath_l",
+"fix_d",
+"sacc_l"
+],
+"response": [
+"семантический дифференциал"
+],
+"presentation": [
+"блочное",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"III-8.1": {
+"metrics": [
+"view_p",
+"area_p",
+"visit_n",
+"subject_p"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"III-8.2": {
+"metrics": [
+"before_first_fix_t",
+"view_order",
+"view_p",
+"visit_n",
+"area_p"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"III-9.1": {
+"metrics": [
+"fix_d",
+"fix_n",
+"sacc_l",
+"scanpath_l"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"видео",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"III-9.2": {
+"metrics": [
+"fix_d",
+"sacc_l",
+"scanpath_l"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"видео",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": true,
+"exports": []
+},
+"III-10.1": {
+"metrics": [
+"fix_d",
+"fix_n",
+"sacc_l",
+"scanpath_l"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"видео",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"III-10.2": {
+"metrics": [
+"BlinkRate_perMin",
+"BlinkRateRatio",
+"BSI",
+"PERCLOS_%"
+],
+"response": [
+"шкала"
+],
+"presentation": [
+"видео",
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"моргания"
+],
+"channelsOpt": [
+"КГР"
+],
+"star": false,
+"clustering": false,
+"exports": [
+"blinks.csv"
+]
+},
+"III-11.1": {
+"metrics": [
+"PDR_z",
+"PDR_amplitude_mm",
+"BaseMean_mm",
+"BaseSd_mm",
+"PeakLatency_s",
+"AUC_mm_s"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"диаметр зрачка"
+],
+"channelsOpt": [
+"КГР"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"III-11.2": {
+"metrics": [
+"fix_d",
+"BlinkRate_perMin",
+"sacc_l",
+"BaseMean_mm"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз",
+"диаметр зрачка",
+"моргания",
+"голос"
+],
+"channelsOpt": [
+"КГР",
+"мимика"
+],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"III-12.1": {
+"metrics": [
+"view_p",
+"return_n",
+"before_first_fix_t",
+"subject_p",
+"click_n"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"свободная длительность",
+"сетка"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"III-12.2": {
+"metrics": [
+"fix_n",
+"scanpath_l",
+"fix_d"
+],
+"response": [
+"вынужденный выбор",
+"шкала уверенности"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-1.1": {
+"metrics": [
+"view_p",
+"area_p",
+"fix_n",
+"view_order",
+"before_first_fix_t"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-1.2": {
+"metrics": [
+"fix_n",
+"fix_d",
+"scanpath_l",
+"sacc_l"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"блочное"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-2.1": {
+"metrics": [
+"view_p",
+"area_p",
+"before_first_fix_t",
+"view_order",
+"click_n"
+],
+"response": [
+"устный ответ",
+"щелчок по элементу"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"IV-2.2": {
+"metrics": [
+"view_p",
+"area_p",
+"before_first_fix_t",
+"return_n",
+"AU4"
+],
+"response": [
+"вынужденный выбор",
+"шкала уверенности"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"мимика"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-3.1": {
+"metrics": [
+"scanpath_l",
+"return_n",
+"view_order",
+"click_n"
+],
+"response": [
+"щелчок по элементу"
+],
+"presentation": [
+"сетка",
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-3.2": {
+"metrics": [
+"TRANSITIONS",
+"GTE_norm",
+"SGE_norm",
+"n_transitions",
+"n_aoi_active",
+"area_p",
+"view_order",
+"before_first_fix_t"
+],
+"response": [
+"ранжирование"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-4.1": {
+"metrics": [
+"view_p",
+"area_p",
+"before_first_fix_t",
+"view_order"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-4.2": {
+"metrics": [
+"scanpath_l",
+"fix_n",
+"view_p",
+"return_n"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-5.1": {
+"metrics": [
+"fix_n",
+"fix_d"
+],
+"response": [
+"шкала"
+],
+"presentation": [
+"блочное",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-5.2": {
+"metrics": [
+"view_p",
+"area_p",
+"before_first_fix_t",
+"return_n",
+"view_order"
+],
+"response": [
+"шкала"
+],
+"presentation": [
+"два изображения",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"КГР"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-6.1": {
+"metrics": [
+"view_p",
+"area_p",
+"before_first_fix_t",
+"view_order",
+"return_n"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-6.2": {
+"metrics": [
+"view_p",
+"fix_n",
+"view_order"
+],
+"response": [
+"шкала",
+"шкала уверенности"
+],
+"presentation": [
+"фиксированное время",
+"свободная длительность",
+"сетка"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-7.1": {
+"metrics": [
+"return_n",
+"view_p",
+"fix_d"
+],
+"response": [
+"шкала"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-7.2": {
+"metrics": [
+"view_order",
+"before_first_fix_t",
+"return_n",
+"click_n",
+"PDR_ratio",
+"PDR_z",
+"BSI",
+"BlinkRateRatio",
+"PERCLOS_%"
+],
+"response": [
+"щелчок по элементу",
+"устный ответ"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз",
+"диаметр зрачка",
+"моргания"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"IV-8.1": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-1.1": {
+"metrics": [
+"view_p",
+"area_p",
+"before_first_fix_t",
+"return_n",
+"click_n"
+],
+"response": [
+"без ответа",
+"щелчок по элементу"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-1.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-2.1": {
+"metrics": [
+"scanpath_l",
+"fix_d"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": true,
+"clustering": true,
+"exports": []
+},
+"V-2.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-3.1": {
+"metrics": [
+"BlinkRate_perMin",
+"BSI",
+"BlinkDurMean_ms",
+"FirstBlinkLatency_ms",
+"PERCLOS_%"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"разные задачи на одной сцене",
+"видео",
+"повторное"
+],
+"channels": [
+"движения глаз",
+"моргания"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-3.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз",
+"моргания"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-4.1": {
+"metrics": [
+"view_order",
+"area_p",
+"visit_n",
+"return_n"
+],
+"response": [
+"ранжирование"
+],
+"presentation": [
+"сетка",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-4.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-5.1": {
+"metrics": [
+"view_p",
+"before_first_fix_t",
+"return_n",
+"area_p"
+],
+"response": [
+"шкала"
+],
+"presentation": [
+"два изображения",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"КГР"
+],
+"star": false,
+"clustering": true,
+"exports": []
+},
+"V-5.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-6.1": {
+"metrics": [
+"SGE_norm",
+"fix_d",
+"BlinkRate_perMin",
+"fix_n",
+"visit_n"
+],
+"response": [
+"шкала",
+"повторная шкала"
+],
+"presentation": [
+"свободная длительность"
+],
+"channels": [
+"движения глаз",
+"моргания"
+],
+"channelsOpt": [
+"КГР"
+],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"V-6.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-7.1": {
+"metrics": [
+"BlinkRate_perMin",
+"PERCLOS_%",
+"BlinkDurMean_ms",
+"scanpath_l",
+"fix_d"
+],
+"response": [
+"повторная шкала"
+],
+"presentation": [
+"повторное"
+],
+"channels": [
+"движения глаз",
+"моргания"
+],
+"channelsOpt": [
+"мимика"
+],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-7.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-8.1": {
+"metrics": [
+"view_p",
+"area_p",
+"return_n",
+"before_first_fix_t"
+],
+"response": [
+"устный ответ"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"голос"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-8.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-9.1": {
+"metrics": [
+"fix_d",
+"fix_t_cv",
+"sacc_n",
+"scanpath_l",
+"sacc_l"
+],
+"response": [
+"семантический дифференциал"
+],
+"presentation": [
+"фиксированное время",
+"блочное"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [
+"КГР",
+"мимика"
+],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"V-9.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз",
+"мимика"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-10.1": {
+"metrics": [
+"visit_n",
+"fix_n"
+],
+"response": [
+"парные сравнения"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": true,
+"exports": []
+},
+"V-10.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-11.1": {
+"metrics": [
+"view_p",
+"before_first_fix_t",
+"BSI",
+"visit_n"
+],
+"response": [
+"время реакции"
+],
+"presentation": [
+"фазовое"
+],
+"channels": [
+"движения глаз",
+"моргания"
+],
+"channelsOpt": [
+"КГР"
+],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"V-11.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-12.1": {
+"metrics": [
+"scanpath_l",
+"fix_n",
+"fix_d",
+"before_first_fix_t",
+"view_p"
+],
+"response": [
+"вынужденный выбор",
+"шкала уверенности"
+],
+"presentation": [
+"повторное"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"V-12.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-13.1": {
+"metrics": [
+"before_first_fix_t",
+"view_p",
+"return_n",
+"area_p",
+"view_order"
+],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"сетка",
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-13.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-14.1": {
+"metrics": [
+"fix_d",
+"sacc_l",
+"fix_n",
+"scanpath_l"
+],
+"response": [
+"без ответа"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": true,
+"exports": []
+},
+"V-14.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз",
+"диаметр зрачка"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-15.1": {
+"metrics": [],
+"response": [
+"вынужденный выбор"
+],
+"presentation": [
+"видео"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"V-15.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-16.1": {
+"metrics": [
+"PDR_z",
+"PDR_amplitude_mm",
+"RiseTime_s",
+"AUC_mm_s"
+],
+"response": [
+"шкала"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз",
+"диаметр зрачка"
+],
+"channelsOpt": [],
+"star": true,
+"clustering": false,
+"exports": []
+},
+"V-16.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз",
+"КГР"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-17.1": {
+"metrics": [
+"view_p",
+"area_p",
+"return_n",
+"before_first_fix_t",
+"view_order"
+],
+"response": [
+"шкала",
+"семантический дифференциал"
+],
+"presentation": [
+"фиксированное время"
+],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+},
+"V-17.2": {
+"metrics": [],
+"response": [],
+"presentation": [],
+"channels": [
+"движения глаз"
+],
+"channelsOpt": [],
+"star": false,
+"clustering": false,
+"exports": []
+}
+}
